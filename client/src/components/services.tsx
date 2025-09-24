@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Building, Handshake, Rocket } from "lucide-react";
+import { UsersRound, Sparkles, Music } from "lucide-react";
 
 export default function Services() {
   const ref = useRef(null);
@@ -28,21 +28,21 @@ export default function Services() {
 
   const services = [
     {
-      icon: Building,
+      icon: UsersRound,
       title: "MICE",
       description: "We design and manage Meetings, Incentives, Conferences, and Exhibitions that bring people together with purpose. From boardrooms to ballrooms, our focus is on flawless execution and impactful engagement.",
       color: "text-purple-400",
       testId: "service-mice"
     },
     {
-      icon: Handshake,
+      icon: Sparkles,
       title: "Brand Experience",
       description: "We create immersive brand experiences that connect audiences with ideas. Whether it's a launch, activation, or campaign, our goal is to make every interaction memorable and measurable.",
       color: "text-blue-400",
       testId: "service-brand"
     },
     {
-      icon: Rocket,
+      icon: Music,
       title: "Entertainment Events",
       description: "We curate large-scale entertainment and public events that captivate audiences. From concerts to festivals, we blend creativity and logistics to deliver seamless, high-energy experiences.",
       color: "text-purple-400",
