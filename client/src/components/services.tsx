@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Building, Handshake, Rocket, CircuitBoard } from "lucide-react";
+import { Building, Handshake, Rocket } from "lucide-react";
 
 export default function Services() {
   const ref = useRef(null);
@@ -30,30 +30,23 @@ export default function Services() {
     {
       icon: Building,
       title: "MICE",
-      description: "Meetings, Incentives, Conferences & Exhibitions designed to drive business success and engagement",
+      description: "We design and manage Meetings, Incentives, Conferences, and Exhibitions that bring people together with purpose. From boardrooms to ballrooms, our focus is on flawless execution and impactful engagement.",
       color: "text-purple-400",
       testId: "service-mice"
     },
     {
       icon: Handshake,
-      title: "Corporate Events",
-      description: "Professional gatherings that strengthen relationships and celebrate corporate milestones",
+      title: "Brand Experience",
+      description: "We create immersive brand experiences that connect audiences with ideas. Whether it's a launch, activation, or campaign, our goal is to make every interaction memorable and measurable.",
       color: "text-blue-400",
-      testId: "service-corporate"
+      testId: "service-brand"
     },
     {
       icon: Rocket,
-      title: "Launch & Exhibitions",
-      description: "Product launches and exhibitions that create buzz and showcase innovation",
+      title: "Entertainment Events",
+      description: "We curate large-scale entertainment and public events that captivate audiences. From concerts to festivals, we blend creativity and logistics to deliver seamless, high-energy experiences.",
       color: "text-purple-400",
-      testId: "service-launch"
-    },
-    {
-      icon: CircuitBoard,
-      title: "Phygital Events",
-      description: "Hybrid experiences combining physical and digital elements for maximum impact",
-      color: "text-blue-400",
-      testId: "service-phygital"
+      testId: "service-entertainment"
     },
   ];
 
@@ -78,12 +71,12 @@ export default function Services() {
             variants={itemVariants}
             data-testid="services-description"
           >
-            From intimate corporate gatherings to large-scale exhibitions, we deliver comprehensive event solutions
+            From strategic MICE events to immersive brand experiences and captivating entertainment, we deliver comprehensive solutions
           </motion.p>
         </motion.div>
 
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}

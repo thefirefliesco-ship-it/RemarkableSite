@@ -58,7 +58,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.6 }}
           >
-            Crafting extraordinary experiences through cutting-edge technology and innovative event solutions
+            Crafting high-impact experiences that bring brands and audiences together through strategic planning, creative execution, and seamless production
           </motion.p>
 
           <motion.div

@@ -48,14 +48,14 @@ export default function Clients() {
             variants={itemVariants}
             data-testid="clients-title"
           >
-            Our Clientele
+            Trusted by Industry Leaders
           </motion.h2>
           <motion.p
             className="text-lg text-gray-300 max-w-2xl mx-auto"
             variants={itemVariants}
             data-testid="clients-description"
           >
-            Trusted by industry leaders and innovative companies worldwide
+            Working with innovative companies and industry leaders worldwide
           </motion.p>
         </motion.div>
 

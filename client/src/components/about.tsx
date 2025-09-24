@@ -48,7 +48,7 @@ export default function About() {
             variants={itemVariants}
             data-testid="about-description"
           >
-            We are pioneers in the entertainment industry, blending cutting-edge technology with creative excellence to deliver unforgettable experiences. Our team of visionaries transforms concepts into reality, pushing the boundaries of what's possible in events and entertainment.
+            Remarkable is a full-service event and experiential marketing company. We specialize in crafting high-impact experiences that bring brands and audiences together through strategic planning, creative execution, and seamless production.
           </motion.p>
 
           <motion.div
@@ -59,39 +59,39 @@ export default function About() {
               className="card-glass p-6 rounded-xl hover-glow transition-all duration-300 group cursor-pointer"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
-              data-testid="card-innovation"
+              data-testid="card-experience"
             >
               <div className="mb-4 text-purple-400 group-hover:scale-110 transition-transform duration-300">
                 <Lightbulb size={48} className="mx-auto" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Innovation First</h3>
-              <p className="text-gray-400">Leveraging the latest technology to create groundbreaking experiences</p>
+              <h3 className="text-xl font-semibold mb-3">Experience</h3>
+              <p className="text-gray-400">Crafting high-impact experiences through strategic planning and flawless execution</p>
             </motion.div>
 
             <motion.div
               className="card-glass p-6 rounded-xl hover-glow transition-all duration-300 group cursor-pointer"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
-              data-testid="card-team"
+              data-testid="card-entertainment"
             >
               <div className="mb-4 text-blue-400 group-hover:scale-110 transition-transform duration-300">
                 <Users size={48} className="mx-auto" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Expert Team</h3>
-              <p className="text-gray-400">Industry veterans with decades of combined experience</p>
+              <h3 className="text-xl font-semibold mb-3">Entertainment</h3>
+              <p className="text-gray-400">Delivering captivating entertainment and public events that engage audiences</p>
             </motion.div>
 
             <motion.div
               className="card-glass p-6 rounded-xl hover-glow transition-all duration-300 group cursor-pointer"
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
-              data-testid="card-excellence"
+              data-testid="card-engagement"
             >
               <div className="mb-4 text-purple-400 group-hover:scale-110 transition-transform duration-300">
                 <Star size={48} className="mx-auto" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">Excellence</h3>
-              <p className="text-gray-400">Delivering nothing short of remarkable in every project</p>
+              <h3 className="text-xl font-semibold mb-3">Engagement</h3>
+              <p className="text-gray-400">Connecting brands and audiences through memorable and measurable interactions</p>
             </motion.div>
           </motion.div>
         </motion.div>
