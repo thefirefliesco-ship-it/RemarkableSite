@@ -43,7 +43,7 @@ export default function Work() {
   };
 
   return (
-    <section id="work" className="py-20 relative" ref={ref}>
+    <section id="work" className="py-24 relative" ref={ref}>
       <div className="container mx-auto px-6">
         <motion.div
           className="text-center mb-16"
@@ -52,14 +52,14 @@ export default function Work() {
           animate={isInView ? "visible" : "hidden"}
         >
           <motion.h2
-            className="text-4xl md:text-5xl font-bold mb-8 text-gradient"
+            className="text-5xl md:text-6xl font-bold mb-8 text-gradient"
             variants={itemVariants}
             data-testid="work-title"
           >
             Our Work
           </motion.h2>
           <motion.p
-            className="text-lg text-gray-300 max-w-2xl mx-auto"
+            className="text-lg text-black max-w-2xl mx-auto font-medium"
             variants={itemVariants}
             data-testid="work-description"
           >
@@ -81,11 +81,11 @@ export default function Work() {
             }}
             data-testid="carousel-track"
           >
-            {caseStudies.map((study, index) => (
+            {caseStudies.map((study) => (
               <div key={study.id} className="w-full md:w-1/3 flex-shrink-0 px-4">
                 <motion.div
-                  className="card-glass rounded-xl overflow-hidden hover-glow group cursor-pointer"
-                  whileHover={{ scale: 1.05, rotateY: 5 }}
+                  className="card-glass rounded-3xl overflow-hidden cursor-pointer"
+                  whileHover={{ y: -10 }}
                   transition={{ duration: 0.3 }}
                   onClick={() => goToCaseStudy(study.id)}
                   data-testid={`case-study-card-${study.id}`}
@@ -94,23 +94,25 @@ export default function Work() {
                     <motion.img
                       src={study.image}
                       alt={study.title}
-                      className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-56 object-cover"
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.5 }}
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                   </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold mb-3 group-hover:text-purple-400 transition-colors">
+                  <div className="p-8">
+                    <h3 className="text-2xl font-bold mb-3 text-gradient">
                       {study.title}
                     </h3>
-                    <p className="text-gray-400 mb-4 line-clamp-3">{study.shortDescription}</p>
+                    <p className="text-gray-700 mb-4 line-clamp-3 font-medium">{study.shortDescription}</p>
                     <motion.button
-                      className="text-purple-400 hover:text-purple-300 font-semibold transition-colors flex items-center group"
+                      className="text-blue-600 hover:text-blue-700 font-bold transition-colors flex items-center"
                       whileHover={{ x: 5 }}
                       data-testid={`view-case-study-${study.id}`}
                     >
                       View Case Study
-                      <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
+                      <ArrowRight className="ml-2" size={18} />
                     </motion.button>
                   </div>
                 </motion.div>
@@ -120,7 +122,7 @@ export default function Work() {
 
           {/* Carousel Controls */}
           <motion.button
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all duration-300 z-10"
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 btn-gradient p-3 rounded-full z-10"
             onClick={previousSlide}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
@@ -129,7 +131,7 @@ export default function Work() {
             <ChevronLeft size={20} />
           </motion.button>
           <motion.button
-            className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/10 hover:bg-white/20 text-white p-3 rounded-full transition-all duration-300 z-10"
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 btn-gradient p-3 rounded-full z-10"
             onClick={nextSlide}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
@@ -143,9 +145,16 @@ export default function Work() {
             {caseStudies.map((_, index) => (
               <button
                 key={index}
-                className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentSlide ? "bg-purple-400" : "bg-white/30"
+                className={`transition-all duration-300 rounded-full ${
+                  index === currentSlide 
+                    ? "w-10 h-3" 
+                    : "w-3 h-3"
                 }`}
+                style={{
+                  background: index === currentSlide
+                    ? 'linear-gradient(135deg, #597cff, #4700c2)'
+                    : '#d1d5db',
+                }}
                 onClick={() => setCurrentSlide(index)}
                 data-testid={`carousel-dot-${index}`}
               />

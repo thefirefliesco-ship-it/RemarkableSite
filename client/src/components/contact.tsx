@@ -62,123 +62,111 @@ export default function Contact() {
     contactMutation.mutate(data);
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8 },
-    },
-  };
-
   return (
-    <section id="contact" className="py-20 relative" ref={ref}>
+    <section id="contact" className="py-24 relative" ref={ref}>
       <div className="container mx-auto px-6">
         <motion.div
           className="text-center mb-16"
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
         >
-          <motion.h2
-            className="text-4xl md:text-5xl font-bold mb-8 text-gradient"
-            variants={itemVariants}
+          <h2
+            className="text-5xl md:text-6xl font-bold mb-8 text-gradient"
             data-testid="contact-title"
           >
             Get In Touch
-          </motion.h2>
-          <motion.p
-            className="text-lg text-gray-300 max-w-2xl mx-auto"
-            variants={itemVariants}
+          </h2>
+          <p
+            className="text-lg text-black max-w-2xl mx-auto font-medium"
             data-testid="contact-description"
           >
             Ready to create something remarkable? Let's discuss your next event
-          </motion.p>
+          </p>
         </motion.div>
 
-        <motion.div
-          className="max-w-4xl mx-auto"
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-        >
+        <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12">
             {/* Contact Info */}
-            <motion.div variants={itemVariants} data-testid="contact-info">
-              <h3 className="text-2xl font-bold mb-6">Let's Connect</h3>
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              data-testid="contact-info"
+            >
+              <h3 className="text-3xl font-bold mb-8 text-gradient">Let's Connect</h3>
               <div className="space-y-6">
                 <motion.div
-                  className="flex items-center group cursor-pointer"
+                  className="flex items-center"
                   whileHover={{ x: 5 }}
                 >
-                  <Mail className="text-purple-400 text-xl mr-4 group-hover:scale-110 transition-transform" />
+                  <div className="w-14 h-14 rounded-full flex items-center justify-center mr-4" style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}>
+                    <Mail className="text-white" size={24} />
+                  </div>
                   <div>
-                    <p className="font-semibold">Email</p>
-                    <p className="text-gray-400">hello@remarkableentertainments.com</p>
+                    <p className="font-bold text-black">Email</p>
+                    <p className="text-gray-600 font-medium">hello@remarkableentertainments.com</p>
                   </div>
                 </motion.div>
                 <motion.div
-                  className="flex items-center group cursor-pointer"
+                  className="flex items-center"
                   whileHover={{ x: 5 }}
                 >
-                  <Phone className="text-purple-400 text-xl mr-4 group-hover:scale-110 transition-transform" />
+                  <div className="w-14 h-14 rounded-full flex items-center justify-center mr-4" style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}>
+                    <Phone className="text-white" size={24} />
+                  </div>
                   <div>
-                    <p className="font-semibold">Phone</p>
-                    <p className="text-gray-400">+1 (555) 123-4567</p>
+                    <p className="font-bold text-black">Phone</p>
+                    <p className="text-gray-600 font-medium">+1 (555) 123-4567</p>
                   </div>
                 </motion.div>
                 <motion.div
-                  className="flex items-center group cursor-pointer"
+                  className="flex items-center"
                   whileHover={{ x: 5 }}
                 >
-                  <MapPin className="text-purple-400 text-xl mr-4 group-hover:scale-110 transition-transform" />
+                  <div className="w-14 h-14 rounded-full flex items-center justify-center mr-4" style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}>
+                    <MapPin className="text-white" size={24} />
+                  </div>
                   <div>
-                    <p className="font-semibold">Office</p>
-                    <p className="text-gray-400">123 Innovation District, Tech City</p>
+                    <p className="font-bold text-black">Office</p>
+                    <p className="text-gray-600 font-medium">123 Innovation District, Tech City</p>
                   </div>
                 </motion.div>
               </div>
 
               {/* Social Media */}
-              <div className="mt-8">
-                <h4 className="text-lg font-semibold mb-4">Follow Us</h4>
+              <div className="mt-10">
+                <h4 className="text-xl font-bold mb-6 text-black">Follow Us</h4>
                 <div className="flex space-x-4">
                   <motion.a
                     href="#"
-                    className="w-10 h-10 bg-purple-600 hover:bg-purple-500 rounded-full flex items-center justify-center transition-colors"
+                    className="w-12 h-12 rounded-full flex items-center justify-center transition-colors"
+                    style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}
                     whileHover={{ scale: 1.1, rotate: 360 }}
                     transition={{ duration: 0.3 }}
                     data-testid="social-linkedin"
                   >
-                    <FaLinkedin className="text-white" />
+                    <FaLinkedin className="text-white" size={20} />
                   </motion.a>
                   <motion.a
                     href="#"
-                    className="w-10 h-10 bg-purple-600 hover:bg-purple-500 rounded-full flex items-center justify-center transition-colors"
+                    className="w-12 h-12 rounded-full flex items-center justify-center transition-colors"
+                    style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}
                     whileHover={{ scale: 1.1, rotate: 360 }}
                     transition={{ duration: 0.3 }}
                     data-testid="social-twitter"
                   >
-                    <FaTwitter className="text-white" />
+                    <FaTwitter className="text-white" size={20} />
                   </motion.a>
                   <motion.a
                     href="#"
-                    className="w-10 h-10 bg-purple-600 hover:bg-purple-500 rounded-full flex items-center justify-center transition-colors"
+                    className="w-12 h-12 rounded-full flex items-center justify-center transition-colors"
+                    style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}
                     whileHover={{ scale: 1.1, rotate: 360 }}
                     transition={{ duration: 0.3 }}
                     data-testid="social-instagram"
                   >
-                    <FaInstagram className="text-white" />
+                    <FaInstagram className="text-white" size={20} />
                   </motion.a>
                 </div>
               </div>
@@ -186,99 +174,99 @@ export default function Contact() {
 
             {/* Contact Form */}
             <motion.div
-              className="card-glass p-8 rounded-xl"
-              variants={itemVariants}
+              className="card-glass p-10 rounded-3xl"
+              initial={{ opacity: 0, x: 30 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.4 }}
               data-testid="contact-form-container"
             >
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
+                  <label htmlFor="name" className="block text-sm font-bold mb-2 text-black">
                     Name
                   </label>
                   <Input
                     id="name"
                     placeholder="Your Name"
-                    className="bg-white/10 border-white/20 text-white placeholder-gray-400 focus:ring-purple-400"
+                    className="bg-white/50 border-gray-300 text-black placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
                     {...form.register("name")}
                     data-testid="input-name"
                   />
                   {form.formState.errors.name && (
-                    <p className="text-red-400 text-sm mt-1" data-testid="error-name">
+                    <p className="text-red-500 text-sm mt-1 font-medium" data-testid="error-name">
                       {form.formState.errors.name.message}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
+                  <label htmlFor="email" className="block text-sm font-bold mb-2 text-black">
                     Email
                   </label>
                   <Input
                     id="email"
                     type="email"
                     placeholder="your@email.com"
-                    className="bg-white/10 border-white/20 text-white placeholder-gray-400 focus:ring-purple-400"
+                    className="bg-white/50 border-gray-300 text-black placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
                     {...form.register("email")}
                     data-testid="input-email"
                   />
                   {form.formState.errors.email && (
-                    <p className="text-red-400 text-sm mt-1" data-testid="error-email">
+                    <p className="text-red-500 text-sm mt-1 font-medium" data-testid="error-email">
                       {form.formState.errors.email.message}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium mb-2">
+                  <label htmlFor="subject" className="block text-sm font-bold mb-2 text-black">
                     Subject
                   </label>
                   <Input
                     id="subject"
                     placeholder="Event Planning Inquiry"
-                    className="bg-white/10 border-white/20 text-white placeholder-gray-400 focus:ring-purple-400"
+                    className="bg-white/50 border-gray-300 text-black placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500"
                     {...form.register("subject")}
                     data-testid="input-subject"
                   />
                   {form.formState.errors.subject && (
-                    <p className="text-red-400 text-sm mt-1" data-testid="error-subject">
+                    <p className="text-red-500 text-sm mt-1 font-medium" data-testid="error-subject">
                       {form.formState.errors.subject.message}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
+                  <label htmlFor="message" className="block text-sm font-bold mb-2 text-black">
                     Message
                   </label>
                   <Textarea
                     id="message"
                     rows={4}
                     placeholder="Tell us about your event..."
-                    className="bg-white/10 border-white/20 text-white placeholder-gray-400 focus:ring-purple-400 resize-none"
+                    className="bg-white/50 border-gray-300 text-black placeholder-gray-400 focus:border-blue-500 focus:ring-blue-500 resize-none"
                     {...form.register("message")}
                     data-testid="input-message"
                   />
                   {form.formState.errors.message && (
-                    <p className="text-red-400 text-sm mt-1" data-testid="error-message">
+                    <p className="text-red-500 text-sm mt-1 font-medium" data-testid="error-message">
                       {form.formState.errors.message.message}
                     </p>
                   )}
                 </div>
 
-                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-                  <Button
-                    type="submit"
-                    disabled={contactMutation.isPending}
-                    className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 hover-glow"
-                    data-testid="button-submit"
-                  >
-                    {contactMutation.isPending ? "Sending..." : "Send Message"}
-                  </Button>
-                </motion.div>
+                <button
+                  type="submit"
+                  disabled={contactMutation.isPending}
+                  className="btn-gradient w-full text-lg"
+                  data-testid="button-submit"
+                >
+                  {contactMutation.isPending ? "Sending..." : "Send Message"}
+                </button>
               </form>
             </motion.div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

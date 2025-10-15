@@ -1,4 +1,3 @@
-import GeometricShapes from "@/components/geometric-shapes";
 import Header from "@/components/header";
 import Hero from "@/components/hero";
 import About from "@/components/about";
@@ -11,8 +10,7 @@ import Footer from "@/components/footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white overflow-x-hidden">
-      <GeometricShapes />
+    <div className="min-h-screen bg-white text-black overflow-x-hidden">
       <Header />
       <Hero />
       <About />

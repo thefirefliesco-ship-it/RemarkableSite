@@ -32,23 +32,17 @@ export default function Header() {
   return (
     <motion.nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? "bg-black/90 backdrop-blur-md" : "bg-transparent"
-      } border-b border-white/10`}
+        isScrolled ? "bg-white/90 backdrop-blur-md shadow-lg" : "bg-white/50 backdrop-blur-sm"
+      } border-b border-gray-200`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.8 }}
     >
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          {/* Logo */}
+          {/* Logo - will need adjustment for light background */}
           <Link href="/" className="flex items-center space-x-3" data-testid="logo-link">
-            <img
-              src={logoPath}
-              alt="Remarkable Entertainments Logo"
-              className="h-12 w-auto"
-              data-testid="logo-image"
-            />
-            <span className="text-xl font-bold text-white hidden sm:block">
+            <span className="text-2xl font-bold text-gradient">
               Remarkable Entertainments
             </span>
           </Link>
@@ -57,51 +51,51 @@ export default function Header() {
           <div className="hidden md:flex items-center space-x-8">
             <button
               onClick={() => scrollToSection("hero")}
-              className="nav-link text-white hover:text-purple-400 transition-all duration-300"
+              className="nav-link text-black hover:text-blue-600 transition-all duration-300 font-medium"
               data-testid="nav-home"
             >
               Home
             </button>
             <button
               onClick={() => scrollToSection("about")}
-              className="nav-link text-white hover:text-purple-400 transition-all duration-300"
+              className="nav-link text-black hover:text-blue-600 transition-all duration-300 font-medium"
               data-testid="nav-about"
             >
               About
             </button>
             <button
               onClick={() => scrollToSection("services")}
-              className="nav-link text-white hover:text-purple-400 transition-all duration-300"
+              className="nav-link text-black hover:text-blue-600 transition-all duration-300 font-medium"
               data-testid="nav-services"
             >
               Services
             </button>
             <button
               onClick={() => scrollToSection("work")}
-              className="nav-link text-white hover:text-purple-400 transition-all duration-300"
+              className="nav-link text-black hover:text-blue-600 transition-all duration-300 font-medium"
               data-testid="nav-work"
             >
               Our Work
             </button>
             <button
               onClick={() => scrollToSection("clients")}
-              className="nav-link text-white hover:text-purple-400 transition-all duration-300"
+              className="nav-link text-black hover:text-blue-600 transition-all duration-300 font-medium"
               data-testid="nav-clients"
             >
               Clients
             </button>
             <button
               onClick={() => scrollToSection("contact")}
-              className="nav-link text-white hover:text-purple-400 transition-all duration-300"
+              className="btn-gradient text-sm"
               data-testid="nav-contact"
             >
-              Contact
+              Contact Us
             </button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-white hover:text-purple-400 transition-colors"
+            className="md:hidden text-black hover:text-blue-600 transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="mobile-menu-button"
           >
@@ -112,7 +106,7 @@ export default function Header() {
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <motion.div
-            className="md:hidden mt-4 py-4 border-t border-white/10"
+            className="md:hidden mt-4 py-4 border-t border-gray-200"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -121,42 +115,42 @@ export default function Header() {
             <div className="flex flex-col space-y-4">
               <button
                 onClick={() => scrollToSection("hero")}
-                className="text-white hover:text-purple-400 transition-colors text-left"
+                className="text-black hover:text-blue-600 transition-colors text-left font-medium"
                 data-testid="mobile-nav-home"
               >
                 Home
               </button>
               <button
                 onClick={() => scrollToSection("about")}
-                className="text-white hover:text-purple-400 transition-colors text-left"
+                className="text-black hover:text-blue-600 transition-colors text-left font-medium"
                 data-testid="mobile-nav-about"
               >
                 About
               </button>
               <button
                 onClick={() => scrollToSection("services")}
-                className="text-white hover:text-purple-400 transition-colors text-left"
+                className="text-black hover:text-blue-600 transition-colors text-left font-medium"
                 data-testid="mobile-nav-services"
               >
                 Services
               </button>
               <button
                 onClick={() => scrollToSection("work")}
-                className="text-white hover:text-purple-400 transition-colors text-left"
+                className="text-black hover:text-blue-600 transition-colors text-left font-medium"
                 data-testid="mobile-nav-work"
               >
                 Our Work
               </button>
               <button
                 onClick={() => scrollToSection("clients")}
-                className="text-white hover:text-purple-400 transition-colors text-left"
+                className="text-black hover:text-blue-600 transition-colors text-left font-medium"
                 data-testid="mobile-nav-clients"
               >
                 Clients
               </button>
               <button
                 onClick={() => scrollToSection("contact")}
-                className="text-white hover:text-purple-400 transition-colors text-left"
+                className="text-black hover:text-blue-600 transition-colors text-left font-medium"
                 data-testid="mobile-nav-contact"
               >
                 Contact

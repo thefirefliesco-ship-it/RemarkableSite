@@ -21,7 +21,7 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="dark min-h-screen bg-black text-white">
+        <div className="min-h-screen bg-white text-black">
           <Toaster />
           <Router />
         </div>

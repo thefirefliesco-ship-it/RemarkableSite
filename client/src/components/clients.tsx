@@ -26,16 +26,21 @@ export default function Clients() {
   };
 
   const clients = [
-    "Fortune 500 Tech",
-    "Global Financial",
-    "Innovation Corp",
-    "Tech Dynamics",
-    "Future Systems",
-    "Digital Solutions",
+    "ISRO",
+    "Google",
+    "Twilio",
+    "Okta",
+    "Wells Fargo",
+    "Tally",
+    "Adobe",
+    "Bosch",
   ];
 
+  // Duplicate for seamless loop
+  const allClients = [...clients, ...clients];
+
   return (
-    <section id="clients" className="py-20 relative" ref={ref}>
+    <section id="clients" className="py-24 relative overflow-hidden" ref={ref}>
       <div className="container mx-auto px-6">
         <motion.div
           className="text-center mb-16"
@@ -44,14 +49,14 @@ export default function Clients() {
           animate={isInView ? "visible" : "hidden"}
         >
           <motion.h2
-            className="text-4xl md:text-5xl font-bold mb-8 text-gradient"
+            className="text-5xl md:text-6xl font-bold mb-8 text-gradient"
             variants={itemVariants}
             data-testid="clients-title"
           >
             Trusted by Industry Leaders
           </motion.h2>
           <motion.p
-            className="text-lg text-gray-300 max-w-2xl mx-auto"
+            className="text-lg text-black max-w-2xl mx-auto font-medium"
             variants={itemVariants}
             data-testid="clients-description"
           >
@@ -59,29 +64,37 @@ export default function Clients() {
           </motion.p>
         </motion.div>
 
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center"
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-        >
-          {clients.map((client, index) => (
+        {/* Infinite Scrolling Carousel */}
+        <div className="relative">
+          <div className="flex overflow-hidden">
             <motion.div
-              key={client}
-              className="card-glass p-6 rounded-lg hover-glow transition-all duration-300 flex items-center justify-center h-20 group cursor-pointer"
-              variants={itemVariants}
-              whileHover={{ scale: 1.05 }}
-              data-testid={`client-card-${index}`}
+              className="flex gap-6"
+              animate={{
+                x: [0, -50 * clients.length + '%'],
+              }}
+              transition={{
+                x: {
+                  repeat: Infinity,
+                  repeatType: "loop",
+                  duration: 30,
+                  ease: "linear",
+                },
+              }}
             >
-              <motion.span
-                className="text-gray-400 font-semibold text-sm text-center group-hover:text-white transition-colors"
-                whileHover={{ scale: 1.1 }}
-              >
-                {client}
-              </motion.span>
+              {allClients.map((client, index) => (
+                <div
+                  key={`${client}-${index}`}
+                  className="card-glass px-12 py-8 rounded-2xl flex items-center justify-center min-w-[250px]"
+                  data-testid={`client-card-${index % clients.length}`}
+                >
+                  <span className="text-2xl font-bold text-gradient whitespace-nowrap">
+                    {client}
+                  </span>
+                </div>
+              ))}
             </motion.div>
-          ))}
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -14,17 +14,17 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-black/90 border-t border-white/10 py-12" data-testid="footer">
+    <footer className="bg-gray-50 border-t border-gray-200 py-16" data-testid="footer">
       <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-4 gap-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h3 className="text-xl font-bold mb-4 text-gradient">Remarkable Entertainments</h3>
-            <p className="text-gray-400 leading-relaxed">
+            <h3 className="text-2xl font-bold mb-4 text-gradient">Remarkable Entertainments</h3>
+            <p className="text-gray-600 font-medium leading-relaxed">
               Creating extraordinary experiences through innovative technology and creative excellence.
             </p>
           </motion.div>
@@ -35,12 +35,12 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h4 className="text-lg font-semibold mb-4">Services</h4>
-            <ul className="space-y-2">
+            <h4 className="text-lg font-bold mb-6 text-black">Services</h4>
+            <ul className="space-y-3">
               <li>
                 <button
                   onClick={() => scrollToSection("services")}
-                  className="text-gray-400 hover:text-purple-400 transition-colors"
+                  className="text-gray-600 hover:text-blue-600 transition-colors font-medium"
                   data-testid="footer-link-mice"
                 >
                   MICE
@@ -49,28 +49,19 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => scrollToSection("services")}
-                  className="text-gray-400 hover:text-purple-400 transition-colors"
-                  data-testid="footer-link-corporate"
+                  className="text-gray-600 hover:text-blue-600 transition-colors font-medium"
+                  data-testid="footer-link-brand"
                 >
-                  Corporate Events
+                  Brand Experience
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => scrollToSection("services")}
-                  className="text-gray-400 hover:text-purple-400 transition-colors"
-                  data-testid="footer-link-launch"
+                  className="text-gray-600 hover:text-blue-600 transition-colors font-medium"
+                  data-testid="footer-link-entertainment"
                 >
-                  Launch & Exhibitions
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection("services")}
-                  className="text-gray-400 hover:text-purple-400 transition-colors"
-                  data-testid="footer-link-phygital"
-                >
-                  Phygital Events
+                  Entertainment Events
                 </button>
               </li>
             </ul>
@@ -82,12 +73,12 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h4 className="text-lg font-semibold mb-4">Company</h4>
-            <ul className="space-y-2">
+            <h4 className="text-lg font-bold mb-6 text-black">Company</h4>
+            <ul className="space-y-3">
               <li>
                 <button
                   onClick={() => scrollToSection("about")}
-                  className="text-gray-400 hover:text-purple-400 transition-colors"
+                  className="text-gray-600 hover:text-blue-600 transition-colors font-medium"
                   data-testid="footer-link-about"
                 >
                   About Us
@@ -96,7 +87,7 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => scrollToSection("work")}
-                  className="text-gray-400 hover:text-purple-400 transition-colors"
+                  className="text-gray-600 hover:text-blue-600 transition-colors font-medium"
                   data-testid="footer-link-work"
                 >
                   Our Work
@@ -105,16 +96,7 @@ export default function Footer() {
               <li>
                 <button
                   onClick={() => scrollToSection("contact")}
-                  className="text-gray-400 hover:text-purple-400 transition-colors"
-                  data-testid="footer-link-careers"
-                >
-                  Careers
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection("contact")}
-                  className="text-gray-400 hover:text-purple-400 transition-colors"
+                  className="text-gray-600 hover:text-blue-600 transition-colors font-medium"
                   data-testid="footer-link-contact"
                 >
                   Contact
@@ -129,45 +111,45 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <h4 className="text-lg font-semibold mb-4">Connect</h4>
-            <div className="flex space-x-4 mb-4">
+            <h4 className="text-lg font-bold mb-6 text-black">Connect</h4>
+            <div className="flex space-x-4 mb-6">
               <motion.a
                 href="#"
-                className="text-gray-400 hover:text-purple-400 transition-colors"
+                className="text-gray-600 hover:text-blue-600 transition-colors"
                 whileHover={{ scale: 1.2 }}
                 data-testid="footer-social-linkedin"
               >
-                <FaLinkedin size={20} />
+                <FaLinkedin size={24} />
               </motion.a>
               <motion.a
                 href="#"
-                className="text-gray-400 hover:text-purple-400 transition-colors"
+                className="text-gray-600 hover:text-blue-600 transition-colors"
                 whileHover={{ scale: 1.2 }}
                 data-testid="footer-social-twitter"
               >
-                <FaTwitter size={20} />
+                <FaTwitter size={24} />
               </motion.a>
               <motion.a
                 href="#"
-                className="text-gray-400 hover:text-purple-400 transition-colors"
+                className="text-gray-600 hover:text-blue-600 transition-colors"
                 whileHover={{ scale: 1.2 }}
                 data-testid="footer-social-instagram"
               >
-                <FaInstagram size={20} />
+                <FaInstagram size={24} />
               </motion.a>
             </div>
-            <p className="text-gray-400 text-sm">hello@remarkableentertainments.com</p>
+            <p className="text-gray-600 font-medium">hello@remarkableentertainments.com</p>
           </motion.div>
         </div>
 
         <motion.div
-          className="border-t border-white/10 mt-8 pt-8 text-center"
+          className="border-t border-gray-200 mt-12 pt-8 text-center"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <p className="text-gray-400" data-testid="footer-copyright">
+          <p className="text-gray-600 font-medium" data-testid="footer-copyright">
             &copy; 2024 Remarkable Entertainments. All rights reserved.
           </p>
         </motion.div>
