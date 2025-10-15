@@ -13,10 +13,11 @@ This is a modern full-stack web application for "Remarkable Entertainments," an 
 - **Blue Linear Icons**: All icons converted to single-colored blue (#597cff) with linear/line-art style (strokeWidth={1.5})
 
 ## Core Philosophy Section (About)
-- Redesigned with infographic representation of three core pillars: Experience, Entertainment, Engagement
-- Features animated icon rings with pulsing effects
-- Includes connecting lines between pillars, number badges, and stats badges
-- Enhanced with grid pattern background and decorative elements
+- Clean horizontal grid layout showcasing three core pillars: Experience, Entertainment, Engagement
+- Features animated icon circles with pulsing effects and hover interactions (scale + rotate)
+- Icons, titles, and descriptions displayed in clear, aligned cards
+- Enhanced with grid pattern background and gradient styling
+- Stats badges displayed below pillar descriptions
 
 ## Blog System
 - Complete blog listing page at /blogs with search, category filters, and responsive grid
