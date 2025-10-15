@@ -1,98 +1,103 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Target, Sparkles, Users2, LucideIcon } from "lucide-react";
 
 interface Pillar {
   icon: LucideIcon;
   title: string;
   description: string;
-  number: string;
   stats: string;
   color: string;
   testId: string;
 }
 
-interface PillarCardProps {
+interface PillarIconProps {
   pillar: Pillar;
   index: number;
   isInView: boolean;
+  position: 'top' | 'bottom-left' | 'bottom-right';
 }
 
-function PillarCard({ pillar, index, isInView }: PillarCardProps) {
+function PillarIcon({ pillar, index, isInView, position }: PillarIconProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const positionClasses = {
+    'top': 'top-[10%] left-1/2 -translate-x-1/2',
+    'bottom-left': 'bottom-[15%] left-[15%]',
+    'bottom-right': 'bottom-[15%] right-[15%]'
+  };
+
   return (
     <motion.div
-      className="card-glass p-8 rounded-3xl text-center cursor-pointer relative overflow-hidden"
-      whileHover={{ 
-        y: -20,
-        boxShadow: "0 25px 70px 0 rgba(102, 126, 234, 0.4)"
-      }}
-      transition={{ duration: 0.3 }}
+      className={`absolute ${positionClasses[position]} z-10`}
+      initial={{ opacity: 0, scale: 0 }}
+      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+      transition={{ delay: 0.3 + index * 0.2, duration: 0.6 }}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+      data-testid={pillar.testId}
     >
-      {/* Number Badge */}
-      <div className="absolute top-6 right-6 w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg"
-        style={{
-          background: `linear-gradient(135deg, ${pillar.color}20, ${pillar.color}10)`,
-          color: pillar.color,
-          border: `2px solid ${pillar.color}40`
-        }}
-      >
-        {pillar.number}
-      </div>
-
-      {/* Icon with Animated Ring */}
-      <motion.div
-        className="relative mb-6 inline-block"
-        whileHover={{ rotate: 360 }}
-        transition={{ duration: 0.8 }}
-      >
+      <div className="relative text-center">
+        {/* Icon Circle */}
         <motion.div
-          className="absolute inset-0 rounded-full"
+          className="relative mx-auto mb-3 w-20 h-20 rounded-full flex items-center justify-center cursor-pointer"
           style={{
-            background: `linear-gradient(135deg, ${pillar.color}10, transparent)`,
-            filter: `blur(20px)`,
+            background: `linear-gradient(135deg, ${pillar.color}20, ${pillar.color}05)`,
+            border: `2px solid ${pillar.color}`,
+            boxShadow: `0 0 30px ${pillar.color}40`
           }}
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.5, 0.8, 0.5],
-          }}
-          transition={{
-            duration: 3 + index * 0.5,
-            delay: index * 0.4,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-        <div
-          className="relative w-24 h-24 rounded-full flex items-center justify-center"
-          style={{
-            background: `linear-gradient(135deg, ${pillar.color}15, ${pillar.color}05)`,
-            border: `2px solid ${pillar.color}30`
-          }}
+          whileHover={{ scale: 1.1, rotate: 360 }}
+          transition={{ duration: 0.6 }}
         >
+          <motion.div
+            className="absolute inset-0 rounded-full"
+            style={{
+              background: `linear-gradient(135deg, ${pillar.color}10, transparent)`,
+              filter: `blur(15px)`,
+            }}
+            animate={{
+              scale: [1, 1.3, 1],
+              opacity: [0.3, 0.6, 0.3],
+            }}
+            transition={{
+              duration: 2 + index * 0.3,
+              delay: index * 0.2,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
           <pillar.icon 
-            size={48} 
-            className="text-blue-600" 
+            size={36} 
+            className="text-blue-600 relative z-10" 
             strokeWidth={1} 
           />
-        </div>
-      </motion.div>
+        </motion.div>
 
-      <h3 className="text-3xl font-bold mb-4 text-gradient">{pillar.title}</h3>
-      <p className="text-black leading-relaxed font-medium mb-6">{pillar.description}</p>
-      
-      {/* Stats Badge */}
-      <motion.div
-        className="inline-block px-6 py-2 rounded-full font-semibold text-sm"
-        style={{
-          background: `linear-gradient(135deg, ${pillar.color}, #4700c2)`,
-          color: 'white',
-          boxShadow: `0 4px 15px ${pillar.color}40`
-        }}
-        whileHover={{ scale: 1.05 }}
-      >
-        {pillar.stats}
-      </motion.div>
+        {/* Title */}
+        <motion.h3 
+          className="text-xl font-bold text-gradient cursor-pointer"
+          whileHover={{ scale: 1.05 }}
+        >
+          {pillar.title}
+        </motion.h3>
+
+        {/* Description on Hover */}
+        <motion.div
+          className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-64 card-glass p-4 rounded-2xl"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ 
+            opacity: isHovered ? 1 : 0,
+            y: isHovered ? 0 : -10,
+            pointerEvents: isHovered ? 'auto' : 'none'
+          }}
+          transition={{ duration: 0.2 }}
+        >
+          <p className="text-sm text-black leading-relaxed font-medium">
+            {pillar.description}
+          </p>
+        </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -120,13 +125,12 @@ export default function About() {
     },
   };
 
-  const pillars = [
+  const pillars: Pillar[] = [
     {
       icon: Target,
       title: "Experience",
       description: "Crafting high-impact experiences through strategic planning and flawless execution",
-      number: "01",
-      stats: "500+ Events",
+      stats: "500+ Events Delivered",
       color: "#597cff",
       testId: "card-experience"
     },
@@ -134,8 +138,7 @@ export default function About() {
       icon: Sparkles,
       title: "Entertainment",
       description: "Delivering captivating entertainment and public events that engage audiences",
-      number: "02",
-      stats: "1M+ Attendees",
+      stats: "1M+ Attendees Reached",
       color: "#4700c2",
       testId: "card-entertainment"
     },
@@ -143,8 +146,7 @@ export default function About() {
       icon: Users2,
       title: "Engagement",
       description: "Connecting brands and audiences through memorable and measurable interactions",
-      number: "03",
-      stats: "98% Satisfaction",
+      stats: "98% Client Satisfaction",
       color: "#597cff",
       testId: "card-engagement"
     },
@@ -188,79 +190,75 @@ export default function About() {
         </motion.div>
 
         {/* Core Pillars - Triangular Infographic */}
-        <div className="relative max-w-7xl mx-auto min-h-[800px]">
+        <div className="relative max-w-5xl mx-auto h-[600px] mb-16">
           {/* Triangle Connecting Lines */}
-          <svg className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 1 }}>
+          <svg className="absolute inset-0 w-full h-full pointer-events-none">
             <defs>
               <linearGradient id="triangleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style={{ stopColor: '#597cff', stopOpacity: 0.3 }} />
-                <stop offset="100%" style={{ stopColor: '#4700c2', stopOpacity: 0.3 }} />
+                <stop offset="0%" style={{ stopColor: '#597cff', stopOpacity: 0.6 }} />
+                <stop offset="100%" style={{ stopColor: '#4700c2', stopOpacity: 0.6 }} />
               </linearGradient>
             </defs>
             {/* Triangle Lines - connecting the three points */}
             <motion.line
-              x1="50%" y1="15%" x2="20%" y2="75%"
+              x1="50%" y1="12%" x2="18%" y2="82%"
               stroke="url(#triangleGradient)"
-              strokeWidth="2"
+              strokeWidth="4"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
-              transition={{ duration: 1, delay: 0.5 }}
+              transition={{ duration: 1.2, delay: 0.3 }}
             />
             <motion.line
-              x1="50%" y1="15%" x2="80%" y2="75%"
+              x1="50%" y1="12%" x2="82%" y2="82%"
               stroke="url(#triangleGradient)"
-              strokeWidth="2"
+              strokeWidth="4"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
-              transition={{ duration: 1, delay: 0.7 }}
+              transition={{ duration: 1.2, delay: 0.5 }}
             />
             <motion.line
-              x1="20%" y1="75%" x2="80%" y2="75%"
+              x1="18%" y1="82%" x2="82%" y2="82%"
               stroke="url(#triangleGradient)"
-              strokeWidth="2"
+              strokeWidth="4"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
-              transition={{ duration: 1, delay: 0.9 }}
+              transition={{ duration: 1.2, delay: 0.7 }}
             />
           </svg>
           
-          <motion.div
-            className="relative"
-            variants={containerVariants}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-          >
-            {/* Top Pillar - Experience (centered) */}
+          {/* Pillar Icons at Triangle Corners */}
+          <PillarIcon pillar={pillars[0]} index={0} isInView={isInView} position="top" />
+          <PillarIcon pillar={pillars[1]} index={1} isInView={isInView} position="bottom-left" />
+          <PillarIcon pillar={pillars[2]} index={2} isInView={isInView} position="bottom-right" />
+        </div>
+
+        {/* Stats Section */}
+        <motion.div
+          className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1.2, duration: 0.8 }}
+        >
+          {pillars.map((pillar, index) => (
             <motion.div
-              className="relative mb-12 lg:mb-16 flex justify-center"
-              variants={itemVariants}
-              data-testid={pillars[0].testId}
+              key={pillar.title}
+              className="text-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 1.3 + index * 0.1, duration: 0.6 }}
             >
-              <div className="w-full max-w-md relative z-10">
-                <PillarCard pillar={pillars[0]} index={0} isInView={isInView} />
+              <div className="inline-block px-8 py-4 rounded-full font-bold text-lg"
+                style={{
+                  background: `linear-gradient(135deg, ${pillar.color}, #4700c2)`,
+                  color: 'white',
+                  boxShadow: `0 8px 20px ${pillar.color}40`
+                }}
+              >
+                {pillar.stats}
               </div>
             </motion.div>
-
-            {/* Bottom Two Pillars - Entertainment & Engagement */}
-            <div className="grid md:grid-cols-2 gap-8 lg:gap-16 max-w-5xl mx-auto">
-              <motion.div
-                className="relative"
-                variants={itemVariants}
-                data-testid={pillars[1].testId}
-              >
-                <PillarCard pillar={pillars[1]} index={1} isInView={isInView} />
-              </motion.div>
-
-              <motion.div
-                className="relative"
-                variants={itemVariants}
-                data-testid={pillars[2].testId}
-              >
-                <PillarCard pillar={pillars[2]} index={2} isInView={isInView} />
-              </motion.div>
-            </div>
-          </motion.div>
-        </div>
+          ))}
+        </motion.div>
 
         {/* Bottom Decorative Element */}
         <motion.div

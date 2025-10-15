@@ -1,48 +1,71 @@
 import { motion } from "framer-motion";
 
 export default function DecorativeElements() {
+  // Jellyfish-like movement: pulsing vertical motion with gentle horizontal drift
+  const jellyfishVariants = {
+    animate: {
+      x: [
+        '0vw', '20vw', '50vw', '70vw', '90vw', '70vw', '40vw', '10vw', '0vw'
+      ],
+      y: [
+        '10vh', '30vh', '20vh', '45vh', '25vh', '50vh', '35vh', '15vh', '10vh'
+      ],
+      scale: [1, 1.3, 1.1, 1.4, 1.2, 1.5, 1.1, 1.2, 1],
+      opacity: [0.25, 0.35, 0.3, 0.4, 0.3, 0.35, 0.25, 0.3, 0.25],
+    }
+  };
+
+  const secondaryJellyfishVariants = {
+    animate: {
+      x: [
+        '90vw', '70vw', '50vw', '30vw', '10vw', '25vw', '45vw', '65vw', '90vw'
+      ],
+      y: [
+        '70vh', '50vh', '60vh', '40vh', '55vh', '30vh', '45vh', '65vh', '70vh'
+      ],
+      scale: [1.2, 1.4, 1.1, 1.3, 1, 1.2, 1.4, 1.1, 1.2],
+      opacity: [0.2, 0.3, 0.25, 0.35, 0.2, 0.3, 0.25, 0.2, 0.2],
+    }
+  };
+
   return (
     <>
-      {/* Main Animated Blue Blob - More Prominent */}
+      {/* Abstract Jellyfish-like Blob - Main */}
       <motion.div
-        className="absolute w-96 h-96 rounded-full pointer-events-none z-0"
+        className="absolute pointer-events-none z-0"
         style={{
-          background: 'linear-gradient(135deg, #597cff, #4700c2)',
-          filter: 'blur(80px)',
-          opacity: 0.3,
+          width: '450px',
+          height: '500px',
+          background: 'radial-gradient(ellipse at center, #597cff 0%, #4700c2 50%, transparent 70%)',
+          filter: 'blur(90px)',
+          borderRadius: '60% 40% 50% 50% / 40% 50% 50% 60%',
         }}
-        animate={{
-          x: ['-10vw', '110vw', '-10vw'],
-          y: ['-10vh', '110vh', '50vh', '-10vh'],
-          scale: [1, 1.5, 1.2, 1],
-          opacity: [0.2, 0.4, 0.35, 0.2],
-        }}
+        variants={jellyfishVariants}
+        animate="animate"
         transition={{
-          duration: 30,
+          duration: 40,
           repeat: Infinity,
-          ease: "linear",
+          ease: "easeInOut",
         }}
       />
 
-      {/* Secondary Blob for Depth */}
+      {/* Secondary Jellyfish-like Blob for Depth */}
       <motion.div
-        className="absolute w-80 h-80 rounded-full pointer-events-none z-0"
+        className="absolute pointer-events-none z-0"
         style={{
-          background: 'linear-gradient(225deg, #4700c2, #597cff)',
-          filter: 'blur(70px)',
-          opacity: 0.25,
+          width: '380px',
+          height: '420px',
+          background: 'radial-gradient(ellipse at center, #4700c2 0%, #597cff 50%, transparent 70%)',
+          filter: 'blur(80px)',
+          borderRadius: '50% 50% 40% 60% / 50% 60% 40% 50%',
         }}
-        animate={{
-          x: ['110vw', '-10vw', '110vw'],
-          y: ['110vh', '-10vh', '60vh', '110vh'],
-          scale: [1.2, 1, 1.4, 1.2],
-          opacity: [0.15, 0.35, 0.25, 0.15],
-        }}
+        variants={secondaryJellyfishVariants}
+        animate="animate"
         transition={{
-          duration: 35,
+          duration: 45,
           repeat: Infinity,
-          ease: "linear",
-          delay: 5,
+          ease: "easeInOut",
+          delay: 8,
         }}
       />
 
