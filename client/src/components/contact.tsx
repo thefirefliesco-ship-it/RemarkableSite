@@ -101,7 +101,7 @@ export default function Contact() {
                   whileHover={{ x: 5 }}
                 >
                   <div className="w-14 h-14 rounded-full flex items-center justify-center mr-4" style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}>
-                    <Mail className="text-white" size={24} />
+                    <Mail className="text-white" size={24} strokeWidth={1.5} />
                   </div>
                   <div>
                     <p className="font-bold text-black">Email</p>
@@ -113,7 +113,7 @@ export default function Contact() {
                   whileHover={{ x: 5 }}
                 >
                   <div className="w-14 h-14 rounded-full flex items-center justify-center mr-4" style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}>
-                    <Phone className="text-white" size={24} />
+                    <Phone className="text-white" size={24} strokeWidth={1.5} />
                   </div>
                   <div>
                     <p className="font-bold text-black">Phone</p>
@@ -125,7 +125,7 @@ export default function Contact() {
                   whileHover={{ x: 5 }}
                 >
                   <div className="w-14 h-14 rounded-full flex items-center justify-center mr-4" style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}>
-                    <MapPin className="text-white" size={24} />
+                    <MapPin className="text-white" size={24} strokeWidth={1.5} />
                   </div>
                   <div>
                     <p className="font-bold text-black">Office</p>
