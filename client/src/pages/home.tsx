@@ -7,10 +7,12 @@ import Testimonials from "@/components/testimonials";
 import BlogsAndCaseStudies from "@/components/blogs-case-studies";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
+import BackgroundEffects from "@/components/background-effects";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-white text-black overflow-x-hidden">
+    <div className="min-h-screen bg-white text-black overflow-x-hidden relative">
+      <BackgroundEffects />
       <Header />
       <Hero />
       <About />
