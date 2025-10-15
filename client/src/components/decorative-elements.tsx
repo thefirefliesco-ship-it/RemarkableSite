@@ -3,39 +3,46 @@ import { motion } from "framer-motion";
 export default function DecorativeElements() {
   return (
     <>
-      {/* Decorative Circles */}
+      {/* Main Animated Blue Blob - More Prominent */}
       <motion.div
-        className="absolute top-20 right-10 w-64 h-64 rounded-full opacity-10 pointer-events-none"
+        className="absolute w-96 h-96 rounded-full pointer-events-none z-0"
         style={{
           background: 'linear-gradient(135deg, #597cff, #4700c2)',
-          filter: 'blur(60px)',
+          filter: 'blur(80px)',
+          opacity: 0.3,
         }}
         animate={{
-          scale: [1, 1.2, 1],
-          opacity: [0.1, 0.15, 0.1],
+          x: ['-10vw', '110vw', '-10vw'],
+          y: ['-10vh', '110vh', '50vh', '-10vh'],
+          scale: [1, 1.5, 1.2, 1],
+          opacity: [0.2, 0.4, 0.35, 0.2],
         }}
         transition={{
-          duration: 8,
+          duration: 30,
           repeat: Infinity,
-          ease: "easeInOut",
+          ease: "linear",
         }}
       />
 
+      {/* Secondary Blob for Depth */}
       <motion.div
-        className="absolute bottom-40 left-20 w-48 h-48 rounded-full opacity-10 pointer-events-none"
+        className="absolute w-80 h-80 rounded-full pointer-events-none z-0"
         style={{
-          background: 'linear-gradient(135deg, #4700c2, #597cff)',
-          filter: 'blur(50px)',
+          background: 'linear-gradient(225deg, #4700c2, #597cff)',
+          filter: 'blur(70px)',
+          opacity: 0.25,
         }}
         animate={{
-          scale: [1, 1.3, 1],
-          opacity: [0.1, 0.2, 0.1],
+          x: ['110vw', '-10vw', '110vw'],
+          y: ['110vh', '-10vh', '60vh', '110vh'],
+          scale: [1.2, 1, 1.4, 1.2],
+          opacity: [0.15, 0.35, 0.25, 0.15],
         }}
         transition={{
-          duration: 10,
+          duration: 35,
           repeat: Infinity,
-          ease: "easeInOut",
-          delay: 2,
+          ease: "linear",
+          delay: 5,
         }}
       />
 
