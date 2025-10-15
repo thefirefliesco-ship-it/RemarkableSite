@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation } from "@tanstack/react-query";
 import { Mail, Phone, MapPin } from "lucide-react";
-import { FaLinkedin, FaTwitter, FaInstagram } from "react-icons/fa";
+import { FaLinkedin, FaFacebookF, FaInstagram } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -154,9 +154,9 @@ export default function Contact() {
                     style={{ background: 'linear-gradient(135deg, #597cff, #4700c2)' }}
                     whileHover={{ scale: 1.1, rotate: 360 }}
                     transition={{ duration: 0.3 }}
-                    data-testid="social-twitter"
+                    data-testid="social-facebook"
                   >
-                    <FaTwitter className="text-white" size={20} />
+                    <FaFacebookF className="text-white" size={20} />
                   </motion.a>
                   <motion.a
                     href="#"

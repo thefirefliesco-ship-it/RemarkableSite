@@ -1,6 +1,35 @@
 # Overview
 
-This is a modern full-stack web application for "Remarkable Entertainments," an event management company specializing in MICE (Meetings, Incentives, Conferences & Exhibitions), corporate events, and product launches. The application features a sleek, dark-themed portfolio website with interactive animations, case studies, testimonials, and a contact form system.
+This is a modern full-stack web application for "Remarkable Entertainments," an event management company specializing in MICE (Meetings, Incentives, Conferences & Exhibitions), corporate events, and product launches. The application features a premium light-themed portfolio website with blue gradient styling (#597cff to #4700c2), glass-morphism design, animated background effects, interactive animations, blog system, case studies, testimonials, and a contact form system.
+
+# Recent Changes (October 15, 2025)
+
+## Design Enhancements
+- **Premium Background Effects**: Added cursor-following shadow gradient, blinking stars, and animated network lines throughout the site for a seamless, classy aesthetic
+- **Glossy Cards**: Enhanced all card components with glossy finish including inset shadows and shine animations
+- **Translucent Header**: Menu bar now features translucent background with backdrop blur (bg-white/40 with backdrop-blur-lg)
+- **Blue Linear Icons**: All icons converted to single-colored blue (#597cff) with linear/line-art style (strokeWidth={1.5})
+
+## Core Philosophy Section (About)
+- Redesigned with infographic representation of three core pillars: Experience, Entertainment, Engagement
+- Features animated icon rings with pulsing effects
+- Includes connecting lines between pillars, number badges, and stats badges
+- Enhanced with grid pattern background and decorative elements
+
+## Blog System
+- Complete blog listing page at /blogs with search, category filters, and responsive grid
+- Individual blog pages at /blog/:id with hero images, rich content, and tags
+- BlogsAndCaseStudies component showcasing latest 3 blogs on homepage
+- Navigation updated to include Blogs link (replaced "Our Work")
+
+## Social Media Updates
+- Replaced Twitter with Facebook in footer social links
+
+## Email Integration (Pending)
+- **Status**: Contact form ready but email integration requires setup
+- **Target Email**: thefirefliesco@gmail.com
+- **Options Available**: Resend, SendGrid, Gmail connector, or custom SMTP
+- **Note**: User dismissed Resend connector - awaiting credentials for manual setup or alternative email service selection
 
 # User Preferences
 

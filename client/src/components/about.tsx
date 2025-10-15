@@ -160,7 +160,8 @@ export default function About() {
                         opacity: [0.5, 0.8, 0.5],
                       }}
                       transition={{
-                        duration: 3,
+                        duration: 3 + index * 0.5,
+                        delay: index * 0.4,
                         repeat: Infinity,
                         ease: "easeInOut",
                       }}
