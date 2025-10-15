@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { FaLinkedin, FaTwitter, FaInstagram } from "react-icons/fa";
+import { FaLinkedin, FaFacebookF, FaInstagram } from "react-icons/fa";
 
 export default function Footer() {
   const scrollToSection = (sectionId: string) => {
@@ -125,9 +125,9 @@ export default function Footer() {
                 href="#"
                 className="text-gray-600 hover:text-blue-600 transition-colors"
                 whileHover={{ scale: 1.2 }}
-                data-testid="footer-social-twitter"
+                data-testid="footer-social-facebook"
               >
-                <FaTwitter size={24} />
+                <FaFacebookF size={24} />
               </motion.a>
               <motion.a
                 href="#"

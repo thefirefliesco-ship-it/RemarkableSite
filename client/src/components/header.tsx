@@ -33,8 +33,8 @@ export default function Header() {
   return (
     <motion.nav
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled ? "bg-white/90 backdrop-blur-md shadow-lg" : "bg-white/50 backdrop-blur-sm"
-      } border-b border-gray-200`}
+        isScrolled ? "bg-white/70 backdrop-blur-xl shadow-lg" : "bg-white/40 backdrop-blur-lg"
+      } border-b border-blue-200/30`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.8 }}
@@ -99,11 +99,11 @@ export default function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden text-black hover:text-blue-600 transition-colors"
+            className="md:hidden text-blue-600 hover:text-blue-700 transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             data-testid="mobile-menu-button"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <X size={24} strokeWidth={1.5} /> : <Menu size={24} strokeWidth={1.5} />}
           </button>
         </div>
 

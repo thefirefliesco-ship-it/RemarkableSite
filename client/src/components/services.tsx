@@ -56,7 +56,7 @@ export default function Services() {
       icon: Sparkles,
       title: "Brand Experience",
       description: "We create immersive brand experiences that connect audiences with ideas. Whether it's a launch, activation, or campaign, our goal is to make every interaction memorable and measurable.",
-      color: "text-purple-600",
+      color: "text-blue-600",
       testId: "service-brand",
       subServices: [
         { icon: "🚀", name: "Product Launches" },
