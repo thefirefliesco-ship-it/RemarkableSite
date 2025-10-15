@@ -1,6 +1,29 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useState, useEffect } from "react";
+import { Sparkles } from "lucide-react";
 
 export default function Hero() {
+  const { scrollY } = useScroll();
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  
+  // Parallax effects for gradient blobs
+  const blob1Y = useTransform(scrollY, [0, 500], [0, 150]);
+  const blob2Y = useTransform(scrollY, [0, 500], [0, -100]);
+  const blob3Y = useTransform(scrollY, [0, 500], [0, 200]);
+
+  // Track mouse position
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({
+        x: (e.clientX / window.innerWidth) * 100,
+        y: (e.clientY / window.innerHeight) * 100,
+      });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -13,113 +36,175 @@ export default function Hero() {
   };
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white"
-    >
-      {/* Floating Blob 1 */}
-      <div 
-        className="floating-blob"
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Animated gradient background that follows cursor */}
+      <motion.div
+        className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'linear-gradient(135deg, #667eea, #597cff)',
-          width: '500px',
-          height: '450px',
-          top: '10%',
-          left: '5%',
-        }}
-      />
-      
-      {/* Floating Blob 2 */}
-      <div 
-        className="floating-blob"
-        style={{
-          background: 'linear-gradient(135deg, #764ba2, #4700c2)',
-          width: '500px',
-          height: '450px',
-          bottom: '10%',
-          right: '5%',
-          animationDelay: '5s',
+          background: `radial-gradient(800px circle at ${mousePosition.x}% ${mousePosition.y}%, rgba(89, 124, 255, 0.15), transparent 60%)`,
         }}
       />
 
-      {/* Pulsing Orb 1 */}
-      <div 
-        className="pulsing-orb"
+      {/* Parallax floating blobs */}
+      <motion.div
+        className="floating-blob"
         style={{
+          width: '500px',
+          height: '500px',
           background: 'linear-gradient(135deg, #597cff, #4700c2)',
-          width: '300px',
-          height: '250px',
-          top: '15%',
-          right: '10%',
+          top: '10%',
+          left: '10%',
+          y: blob1Y,
+        }}
+      />
+      <motion.div
+        className="floating-blob"
+        style={{
+          width: '400px',
+          height: '400px',
+          background: 'linear-gradient(135deg, #4700c2, #597cff)',
+          top: '60%',
+          right: '15%',
+          y: blob2Y,
+        }}
+      />
+      <motion.div
+        className="floating-blob"
+        style={{
+          width: '350px',
+          height: '350px',
+          background: 'linear-gradient(135deg, #667eea, #764ba2)',
+          bottom: '20%',
+          left: '20%',
+          y: blob3Y,
         }}
       />
 
-      {/* Pulsing Orb 2 */}
-      <div 
+      {/* Pulsing orbs with parallax */}
+      <motion.div
         className="pulsing-orb"
         style={{
-          background: 'linear-gradient(135deg, #764ba2, #667eea)',
-          width: '300px',
+          width: '200px',
+          height: '200px',
+          background: 'radial-gradient(circle, rgba(89, 124, 255, 0.4), transparent)',
+          top: '30%',
+          right: '30%',
+          y: useTransform(scrollY, [0, 500], [0, -80]),
+        }}
+      />
+      <motion.div
+        className="pulsing-orb"
+        style={{
+          width: '250px',
           height: '250px',
-          bottom: '20%',
-          left: '8%',
-          animationDelay: '2s',
+          background: 'radial-gradient(circle, rgba(118, 75, 162, 0.3), transparent)',
+          bottom: '40%',
+          left: '25%',
+          y: useTransform(scrollY, [0, 500], [0, 120]),
         }}
       />
 
-      <div className="container mx-auto px-6 text-center z-10 relative">
-        <motion.div
-          className="max-w-5xl mx-auto"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: 0.2 }}
-        >
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-5xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.2 }}
+          >
+            <motion.div 
+              className="inline-flex items-center gap-2 px-6 py-3 card-glass mb-8 rounded-full"
+              whileHover={{ scale: 1.05 }}
+              data-testid="hero-badge"
+            >
+              <Sparkles size={20} className="text-blue-600" strokeWidth={1.5} />
+              <span className="text-black font-semibold">Creating Remarkable Experiences</span>
+            </motion.div>
+          </motion.div>
+
           <motion.h1
-            className="text-6xl md:text-8xl font-bold mb-6 leading-tight"
+            className="text-6xl md:text-7xl lg:text-8xl font-bold mb-8 leading-tight"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.4 }}
+            data-testid="hero-title"
           >
-            <span className="text-gradient block mb-4">Remarkable</span>
-            <span className="text-gradient">Entertainments</span>
+            <span className="text-gradient">Transform Events</span>
+            <br />
+            Into Experiences
           </motion.h1>
 
-          {/* Decorative Underline */}
           <motion.div
-            className="w-48 h-1 mx-auto mb-8"
-            style={{
-              background: 'linear-gradient(90deg, #597cff, #4700c2)',
-              borderRadius: '2px',
-            }}
-            initial={{ width: 0 }}
-            animate={{ width: '12rem' }}
-            transition={{ duration: 1, delay: 0.8 }}
-          />
-
-          <motion.p
-            className="text-xl md:text-2xl text-black mb-12 leading-relaxed font-medium"
-            initial={{ opacity: 0, y: 30 }}
+            className="relative inline-block mb-10"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.6 }}
           >
-            Crafting high-impact experiences that bring brands and audiences together
-            <br />through strategic planning, creative execution, and seamless production
-          </motion.p>
+            <p className="text-xl md:text-2xl text-black font-medium max-w-3xl mx-auto leading-relaxed" data-testid="hero-description">
+              From MICE to brand activations and entertainment spectacles, we craft immersive experiences that captivate, engage, and inspire audiences worldwide.
+            </p>
+            <motion.div
+              className="absolute -bottom-3 left-1/2 transform -translate-x-1/2 h-1 rounded-full"
+              style={{
+                width: '60%',
+                background: 'linear-gradient(90deg, transparent, #597cff, #4700c2, transparent)',
+              }}
+              animate={{
+                scaleX: [0.8, 1, 0.8],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+          </motion.div>
 
           <motion.div
+            className="flex flex-wrap gap-6 justify-center"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1 }}
+            transition={{ duration: 1, delay: 0.8 }}
           >
-            <button
+            <motion.button
               className="btn-gradient text-lg"
-              onClick={() => scrollToSection("services")}
-              data-testid="button-explore-services"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => scrollToSection("contact")}
+              data-testid="button-cta"
             >
-              Explore Our Services
-            </button>
+              Get Started
+            </motion.button>
+            <motion.button
+              className="px-8 py-4 rounded-full border-2 border-blue-600 text-blue-600 font-semibold text-lg hover:bg-blue-600 hover:text-white transition-all duration-300"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => scrollToSection("work")}
+              data-testid="button-secondary"
+            >
+              View Our Work
+            </motion.button>
           </motion.div>
-        </motion.div>
+
+          {/* Scroll indicator */}
+          <motion.div
+            className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.5 }}
+          >
+            <motion.div
+              className="w-6 h-10 border-2 border-blue-600 rounded-full p-1"
+              animate={{ y: [0, 10, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              <motion.div
+                className="w-1.5 h-1.5 bg-blue-600 rounded-full mx-auto"
+                animate={{ y: [0, 20, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+              />
+            </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

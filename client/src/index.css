@@ -111,6 +111,11 @@
     box-shadow: 0 10px 30px rgba(89, 124, 255, 0.4);
   }
 
+  .mask-gradient {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
   .floating-blob {
     position: absolute;
     border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
@@ -145,6 +150,15 @@
   
   .nav-link:hover::after {
     width: 100%;
+  }
+
+  /* Custom Cursor */
+  * {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="%23597cff" opacity="0.3"/><circle cx="12" cy="12" r="3" fill="%23597cff"/></svg>') 12 12, auto;
+  }
+
+  button, a, .clickable {
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="%23597cff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="%234700c2"/></svg>') 12 12, pointer;
   }
 }
 

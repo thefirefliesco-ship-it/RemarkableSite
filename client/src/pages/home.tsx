@@ -2,9 +2,9 @@ import Header from "@/components/header";
 import Hero from "@/components/hero";
 import About from "@/components/about";
 import Services from "@/components/services";
-import Work from "@/components/work";
 import Clients from "@/components/clients";
 import Testimonials from "@/components/testimonials";
+import BlogsAndCaseStudies from "@/components/blogs-case-studies";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
 
@@ -15,9 +15,9 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
-      <Work />
       <Clients />
       <Testimonials />
+      <BlogsAndCaseStudies />
       <Contact />
       <Footer />
     </div>

@@ -26,18 +26,18 @@ export default function Clients() {
   };
 
   const clients = [
-    "ISRO",
-    "Google",
-    "Twilio",
-    "Okta",
-    "Wells Fargo",
-    "Tally",
-    "Adobe",
-    "Bosch",
+    { name: "ISRO", logo: "🚀" },
+    { name: "Google", logo: "G" },
+    { name: "Twilio", logo: "T" },
+    { name: "Okta", logo: "O" },
+    { name: "Wells Fargo", logo: "WF" },
+    { name: "Tally", logo: "T" },
+    { name: "Adobe", logo: "A" },
+    { name: "Bosch", logo: "B" },
   ];
 
-  // Duplicate for seamless loop
-  const allClients = [...clients, ...clients];
+  // Triple the array for truly seamless infinite scroll
+  const extendedClients = [...clients, ...clients, ...clients];
 
   return (
     <section id="clients" className="py-24 relative overflow-hidden" ref={ref}>
@@ -66,29 +66,33 @@ export default function Clients() {
 
         {/* Infinite Scrolling Carousel */}
         <div className="relative">
-          <div className="flex overflow-hidden">
+          <div className="flex overflow-hidden mask-gradient">
             <motion.div
-              className="flex gap-6"
+              className="flex gap-8"
               animate={{
-                x: [0, -50 * clients.length + '%'],
+                x: [0, `-${(100 / 3)}%`],
               }}
               transition={{
                 x: {
                   repeat: Infinity,
                   repeatType: "loop",
-                  duration: 30,
+                  duration: 40,
                   ease: "linear",
                 },
               }}
+              style={{ width: "fit-content" }}
             >
-              {allClients.map((client, index) => (
+              {extendedClients.map((client, index) => (
                 <div
-                  key={`${client}-${index}`}
-                  className="card-glass px-12 py-8 rounded-2xl flex items-center justify-center min-w-[250px]"
+                  key={`${client.name}-${index}`}
+                  className="card-glass px-12 py-10 rounded-2xl flex flex-col items-center justify-center min-w-[220px] group hover:scale-105 transition-transform duration-300"
                   data-testid={`client-card-${index % clients.length}`}
                 >
-                  <span className="text-2xl font-bold text-gradient whitespace-nowrap">
-                    {client}
+                  <div className="text-5xl mb-3 grayscale group-hover:grayscale-0 transition-all duration-300">
+                    {client.logo}
+                  </div>
+                  <span className="text-xl font-bold text-black group-hover:text-gradient transition-all duration-300">
+                    {client.name}
                   </span>
                 </div>
               ))}

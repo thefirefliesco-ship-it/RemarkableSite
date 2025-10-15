@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import logoPath from "@assets/Remarkable Entertainments logo White_1757506699345.png";
@@ -7,6 +7,7 @@ import logoPath from "@assets/Remarkable Entertainments logo White_1757506699345
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -71,11 +72,14 @@ export default function Header() {
               Services
             </button>
             <button
-              onClick={() => scrollToSection("work")}
+              onClick={() => {
+                setLocation("/blogs");
+                setIsMobileMenuOpen(false);
+              }}
               className="nav-link text-black hover:text-blue-600 transition-all duration-300 font-medium"
-              data-testid="nav-work"
+              data-testid="nav-blogs"
             >
-              Our Work
+              Blogs
             </button>
             <button
               onClick={() => scrollToSection("clients")}
@@ -135,11 +139,14 @@ export default function Header() {
                 Services
               </button>
               <button
-                onClick={() => scrollToSection("work")}
+                onClick={() => {
+                  setLocation("/blogs");
+                  setIsMobileMenuOpen(false);
+                }}
                 className="text-black hover:text-blue-600 transition-colors text-left font-medium"
-                data-testid="mobile-nav-work"
+                data-testid="mobile-nav-blogs"
               >
-                Our Work
+                Blogs
               </button>
               <button
                 onClick={() => scrollToSection("clients")}
