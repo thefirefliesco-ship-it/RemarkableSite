@@ -1,7 +1,101 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Target, Sparkles, Users2 } from "lucide-react";
+import { Target, Sparkles, Users2, LucideIcon } from "lucide-react";
+
+interface Pillar {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  number: string;
+  stats: string;
+  color: string;
+  testId: string;
+}
+
+interface PillarCardProps {
+  pillar: Pillar;
+  index: number;
+  isInView: boolean;
+}
+
+function PillarCard({ pillar, index, isInView }: PillarCardProps) {
+  return (
+    <motion.div
+      className="card-glass p-8 rounded-3xl text-center cursor-pointer relative overflow-hidden"
+      whileHover={{ 
+        y: -20,
+        boxShadow: "0 25px 70px 0 rgba(102, 126, 234, 0.4)"
+      }}
+      transition={{ duration: 0.3 }}
+    >
+      {/* Number Badge */}
+      <div className="absolute top-6 right-6 w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg"
+        style={{
+          background: `linear-gradient(135deg, ${pillar.color}20, ${pillar.color}10)`,
+          color: pillar.color,
+          border: `2px solid ${pillar.color}40`
+        }}
+      >
+        {pillar.number}
+      </div>
+
+      {/* Icon with Animated Ring */}
+      <motion.div
+        className="relative mb-6 inline-block"
+        whileHover={{ rotate: 360 }}
+        transition={{ duration: 0.8 }}
+      >
+        <motion.div
+          className="absolute inset-0 rounded-full"
+          style={{
+            background: `linear-gradient(135deg, ${pillar.color}10, transparent)`,
+            filter: `blur(20px)`,
+          }}
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.5, 0.8, 0.5],
+          }}
+          transition={{
+            duration: 3 + index * 0.5,
+            delay: index * 0.4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <div
+          className="relative w-24 h-24 rounded-full flex items-center justify-center"
+          style={{
+            background: `linear-gradient(135deg, ${pillar.color}15, ${pillar.color}05)`,
+            border: `2px solid ${pillar.color}30`
+          }}
+        >
+          <pillar.icon 
+            size={48} 
+            className="text-blue-600" 
+            strokeWidth={1} 
+          />
+        </div>
+      </motion.div>
+
+      <h3 className="text-3xl font-bold mb-4 text-gradient">{pillar.title}</h3>
+      <p className="text-black leading-relaxed font-medium mb-6">{pillar.description}</p>
+      
+      {/* Stats Badge */}
+      <motion.div
+        className="inline-block px-6 py-2 rounded-full font-semibold text-sm"
+        style={{
+          background: `linear-gradient(135deg, ${pillar.color}, #4700c2)`,
+          color: 'white',
+          boxShadow: `0 4px 15px ${pillar.color}40`
+        }}
+        whileHover={{ scale: 1.05 }}
+      >
+        {pillar.stats}
+      </motion.div>
+    </motion.div>
+  );
+}
 
 export default function About() {
   const ref = useRef(null);
@@ -93,112 +187,78 @@ export default function About() {
           </motion.p>
         </motion.div>
 
-        {/* Core Pillars - Infographic Style */}
-        <div className="relative max-w-7xl mx-auto">
-          {/* Connecting Lines */}
-          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-400/30 to-transparent transform -translate-y-1/2" />
+        {/* Core Pillars - Triangular Infographic */}
+        <div className="relative max-w-7xl mx-auto min-h-[800px]">
+          {/* Triangle Connecting Lines */}
+          <svg className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none" style={{ zIndex: 1 }}>
+            <defs>
+              <linearGradient id="triangleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style={{ stopColor: '#597cff', stopOpacity: 0.3 }} />
+                <stop offset="100%" style={{ stopColor: '#4700c2', stopOpacity: 0.3 }} />
+              </linearGradient>
+            </defs>
+            {/* Triangle Lines - connecting the three points */}
+            <motion.line
+              x1="50%" y1="15%" x2="20%" y2="75%"
+              stroke="url(#triangleGradient)"
+              strokeWidth="2"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
+              transition={{ duration: 1, delay: 0.5 }}
+            />
+            <motion.line
+              x1="50%" y1="15%" x2="80%" y2="75%"
+              stroke="url(#triangleGradient)"
+              strokeWidth="2"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
+              transition={{ duration: 1, delay: 0.7 }}
+            />
+            <motion.line
+              x1="20%" y1="75%" x2="80%" y2="75%"
+              stroke="url(#triangleGradient)"
+              strokeWidth="2"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
+              transition={{ duration: 1, delay: 0.9 }}
+            />
+          </svg>
           
           <motion.div
-            className="grid md:grid-cols-3 gap-8 lg:gap-4 relative"
+            className="relative"
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
           >
-            {pillars.map((pillar, index) => (
+            {/* Top Pillar - Experience (centered) */}
+            <motion.div
+              className="relative mb-12 lg:mb-16 flex justify-center"
+              variants={itemVariants}
+              data-testid={pillars[0].testId}
+            >
+              <div className="w-full max-w-md relative z-10">
+                <PillarCard pillar={pillars[0]} index={0} isInView={isInView} />
+              </div>
+            </motion.div>
+
+            {/* Bottom Two Pillars - Entertainment & Engagement */}
+            <div className="grid md:grid-cols-2 gap-8 lg:gap-16 max-w-5xl mx-auto">
               <motion.div
-                key={pillar.title}
                 className="relative"
                 variants={itemVariants}
-                data-testid={pillar.testId}
+                data-testid={pillars[1].testId}
               >
-                {/* Connector Dot */}
-                <motion.div
-                  className="hidden lg:block absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full z-20"
-                  style={{ 
-                    background: `linear-gradient(135deg, ${pillar.color}, #4700c2)`,
-                    boxShadow: `0 0 20px ${pillar.color}80`
-                  }}
-                  initial={{ scale: 0 }}
-                  animate={isInView ? { scale: 1 } : {}}
-                  transition={{ delay: 0.5 + index * 0.2, duration: 0.4 }}
-                />
-
-                {/* Card */}
-                <motion.div
-                  className="card-glass p-8 rounded-3xl text-center cursor-pointer relative overflow-hidden"
-                  whileHover={{ 
-                    y: -20,
-                    boxShadow: "0 25px 70px 0 rgba(102, 126, 234, 0.4)"
-                  }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {/* Number Badge */}
-                  <div className="absolute top-6 right-6 w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg"
-                    style={{
-                      background: `linear-gradient(135deg, ${pillar.color}20, ${pillar.color}10)`,
-                      color: pillar.color,
-                      border: `2px solid ${pillar.color}40`
-                    }}
-                  >
-                    {pillar.number}
-                  </div>
-
-                  {/* Icon with Animated Ring */}
-                  <motion.div
-                    className="relative mb-6 inline-block"
-                    whileHover={{ rotate: 360 }}
-                    transition={{ duration: 0.8 }}
-                  >
-                    <motion.div
-                      className="absolute inset-0 rounded-full"
-                      style={{
-                        background: `linear-gradient(135deg, ${pillar.color}10, transparent)`,
-                        filter: `blur(20px)`,
-                      }}
-                      animate={{
-                        scale: [1, 1.2, 1],
-                        opacity: [0.5, 0.8, 0.5],
-                      }}
-                      transition={{
-                        duration: 3 + index * 0.5,
-                        delay: index * 0.4,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                    />
-                    <div
-                      className="relative w-24 h-24 rounded-full flex items-center justify-center"
-                      style={{
-                        background: `linear-gradient(135deg, ${pillar.color}15, ${pillar.color}05)`,
-                        border: `2px solid ${pillar.color}30`
-                      }}
-                    >
-                      <pillar.icon 
-                        size={48} 
-                        className="text-blue-600" 
-                        strokeWidth={1} 
-                      />
-                    </div>
-                  </motion.div>
-
-                  <h3 className="text-3xl font-bold mb-4 text-gradient">{pillar.title}</h3>
-                  <p className="text-black leading-relaxed font-medium mb-6">{pillar.description}</p>
-                  
-                  {/* Stats Badge */}
-                  <motion.div
-                    className="inline-block px-6 py-2 rounded-full font-semibold text-sm"
-                    style={{
-                      background: `linear-gradient(135deg, ${pillar.color}, #4700c2)`,
-                      color: 'white',
-                      boxShadow: `0 4px 15px ${pillar.color}40`
-                    }}
-                    whileHover={{ scale: 1.05 }}
-                  >
-                    {pillar.stats}
-                  </motion.div>
-                </motion.div>
+                <PillarCard pillar={pillars[1]} index={1} isInView={isInView} />
               </motion.div>
-            ))}
+
+              <motion.div
+                className="relative"
+                variants={itemVariants}
+                data-testid={pillars[2].testId}
+              >
+                <PillarCard pillar={pillars[2]} index={2} isInView={isInView} />
+              </motion.div>
+            </div>
           </motion.div>
         </div>
 
