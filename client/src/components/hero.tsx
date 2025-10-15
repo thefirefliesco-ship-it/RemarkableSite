@@ -1,29 +1,7 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
 
 export default function Hero() {
-  const { scrollY } = useScroll();
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  
-  // Parallax effects for gradient blobs
-  const blob1Y = useTransform(scrollY, [0, 500], [0, 150]);
-  const blob2Y = useTransform(scrollY, [0, 500], [0, -100]);
-  const blob3Y = useTransform(scrollY, [0, 500], [0, 200]);
-
-  // Track mouse position
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth) * 100,
-        y: (e.clientY / window.innerHeight) * 100,
-      });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -36,74 +14,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Animated gradient background that follows cursor */}
-      <motion.div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `radial-gradient(800px circle at ${mousePosition.x}% ${mousePosition.y}%, rgba(89, 124, 255, 0.15), transparent 60%)`,
-        }}
-      />
-
-      {/* Parallax floating blobs */}
-      <motion.div
-        className="floating-blob"
-        style={{
-          width: '500px',
-          height: '500px',
-          background: 'linear-gradient(135deg, #597cff, #4700c2)',
-          top: '10%',
-          left: '10%',
-          y: blob1Y,
-        }}
-      />
-      <motion.div
-        className="floating-blob"
-        style={{
-          width: '400px',
-          height: '400px',
-          background: 'linear-gradient(135deg, #4700c2, #597cff)',
-          top: '60%',
-          right: '15%',
-          y: blob2Y,
-        }}
-      />
-      <motion.div
-        className="floating-blob"
-        style={{
-          width: '350px',
-          height: '350px',
-          background: 'linear-gradient(135deg, #667eea, #764ba2)',
-          bottom: '20%',
-          left: '20%',
-          y: blob3Y,
-        }}
-      />
-
-      {/* Pulsing orbs with parallax */}
-      <motion.div
-        className="pulsing-orb"
-        style={{
-          width: '200px',
-          height: '200px',
-          background: 'radial-gradient(circle, rgba(89, 124, 255, 0.4), transparent)',
-          top: '30%',
-          right: '30%',
-          y: useTransform(scrollY, [0, 500], [0, -80]),
-        }}
-      />
-      <motion.div
-        className="pulsing-orb"
-        style={{
-          width: '250px',
-          height: '250px',
-          background: 'radial-gradient(circle, rgba(118, 75, 162, 0.3), transparent)',
-          bottom: '40%',
-          left: '25%',
-          y: useTransform(scrollY, [0, 500], [0, 120]),
-        }}
-      />
-
+    <section id="home" className="relative min-h-screen flex items-center justify-center py-24">
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
           <motion.div

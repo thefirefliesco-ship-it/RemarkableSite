@@ -5,9 +5,11 @@ This is a modern full-stack web application for "Remarkable Entertainments," an 
 # Recent Changes (October 15, 2025)
 
 ## Design Enhancements
-- **Premium Background Effects**: Added cursor-following shadow gradient, blinking stars, and animated network lines throughout the site for a seamless, classy aesthetic
-- **Glossy Cards**: Enhanced all card components with glossy finish including inset shadows and shine animations
-- **Translucent Header**: Menu bar now features translucent background with backdrop blur (bg-white/40 with backdrop-blur-lg)
+- **Seamless Theme**: Unified look and feel across entire site - hero section now matches all other sections with consistent background
+- **Premium Background Effects**: Global cursor-following shadow gradient, blinking stars (30 optimized), and animated network lines throughout entire site
+- **Performance Optimizations**: requestAnimationFrame throttling for cursor tracking, passive event listeners for smooth animations
+- **Glossy Cards**: Enhanced all card components with glossy finish including inset shadows and shine animations on hover
+- **Translucent Header**: Menu bar features translucent background with backdrop blur (bg-white/40 with backdrop-blur-lg)
 - **Blue Linear Icons**: All icons converted to single-colored blue (#597cff) with linear/line-art style (strokeWidth={1.5})
 
 ## Core Philosophy Section (About)
