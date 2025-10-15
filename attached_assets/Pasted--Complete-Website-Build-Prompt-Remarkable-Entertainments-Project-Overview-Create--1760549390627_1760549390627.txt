@@ -1,0 +1,137 @@
+## **Complete Website Build Prompt: Remarkable Entertainments**
+
+### **Project Overview**
+Create a modern, engaging, premium event management website for "Remarkable Entertainments" - a full-service event agency specializing in MICE, Brand Experiences, and Entertainment Events.
+
+---
+
+### **Design Requirements**
+
+#### **1. Color Scheme & Background**
+- **Background**: Clean white (#ffffff) with subtle, premium patterns
+  - Multi-layered minimal grid patterns (2-4px repeating lines at 4% opacity)
+  - Radial gradients at strategic positions (8% opacity blue tints)
+  - Dot matrix pattern (60px × 80px grid at 6% opacity)
+  - Colors: rgba(102, 126, 234, 0.04-0.08) and rgba(118, 75, 162, 0.04-0.08)
+
+#### **2. Cards & UI Elements**
+- **Translucent blue glass-morphism cards** (Apple-style)
+  - Background: rgba(102, 126, 234, 0.25) normal state
+  - Background: rgba(102, 126, 234, 0.35) hover state
+  - Backdrop-filter: blur(15px)
+  - Border: 1px solid with 35% opacity
+  - Box-shadow with blue tints
+  - Border-radius: 20-25px
+
+#### **3. Typography**
+- **Headers**: Blue gradient (linear-gradient(135deg, #597cff, #4700c2))
+  - Font: 'Questrial' for headings
+  - All headers use gradient text effect
+- **Body Text**: Black (#000000) with font-weight: 500
+  - Font: 'Poppins' for body text
+  - NO white or grey text anywhere
+
+#### **4. Buttons**
+- All buttons use blue gradient background (same as headers)
+- Border-radius: 25-50px (pill shape)
+- Color: White (#ffffff)
+- Hover effects: translateY(-3px) with enhanced shadow
+- Shine animation on hover
+
+---
+
+### **Page Sections**
+
+#### **Hero Section** (Must be highly engaging)
+**Requirements:**
+- Full viewport height (100vh)
+- **Animated elements**:
+  - 2 large floating blob shapes (500px × 450px)
+    - Gradient backgrounds: #667eea to #597cff and #764ba2 to #4700c2
+    - Blur filter: 80px
+    - Complex float animation (translate, rotate, scale) - 20-25s duration
+    - Opacity: 0.25
+  - 2 pulsing orbs (300px × 250px circles)
+    - Positioned at corners
+    - Blur: 40px, opacity animation: 0.3 to 0.5
+    - 4s pulse animation
+- **Content**:
+  - Large animated heading (5rem) with gradient shift animation
+  - Decorative underline (gradient line beneath title)
+  - Tagline (1.4rem, black text)
+  - CTA button with shine effect on hover
+- **No empty space** - fill with animated background elements
+
+#### **About Section**
+- Centered content, max-width: 900px
+- 3 paragraphs explaining company mission
+- Black text, good line-height (1.8)
+
+#### **Core Pillars Section**
+- 3 cards in grid layout
+- Each card:
+  - Large emoji icon (4rem) - 🎯 🎭 💫
+  - Gradient title (2rem)
+  - Black body text
+  - Hover: translateY(-15px) with enhanced shadow
+
+#### **Services Section**
+- 3 main service cards (MICE, Brand Experiences, Entertainment Events)
+- Each card clickable to open modal
+- **Modal specifications**:
+  - Fixed position, z-index: 2000
+  - Background overlay: rgba(0, 0, 0, 0.7) with backdrop-blur
+  - Modal content: White background (95% opacity) with translucent blue tint
+  - Grid of sub-services (6 items each)
+  - **Icons**: 2D emojis only (🎤 🏢 ✈️ 🎪 🤝 📊 🚀 ⚡ 📢 🎨 🎵 ⭐ 🎓 🏛️ 🎉 🏆)
+  - Close on: X button, click outside, Escape key
+
+#### **Client Logos Section**
+- Horizontal scrolling carousel
+- **Infinite loop animation**: scroll-left 30s linear infinite
+- Logos in translucent blue cards
+- Include: ISRO, Google, Twilio, Okta, Wells Fargo, Tally, Adobe, Bosch
+- Duplicate set for seamless loop
+- SVG logos with blue color (#597cff)
+
+#### **Testimonials Section**
+- **Stacked cards design** with position: absolute
+- Only active card visible (opacity: 1, z-index: 3)
+- 3 testimonials with:
+  - Quote icon
+  - Testimonial text (italic)
+  - Avatar circle with initials (gradient background)
+  - Name and title
+  - 5-star rating
+- **Controls**:
+  - Left/right arrow buttons
+  - Dot indicators (active dot elongated)
+  - Auto-advance every 5 seconds
+  - Manual controls reset timer
+
+#### **Insights/Blog Section**
+- **Homepage preview**: Show 3 cards (hide rest with :nth-child(n+4))
+- Each blog card:
+  - Large emoji icon area (gradient background)
+  - Category badge
+  - Title (gradient text)
+  - Excerpt
+  - Meta info (read time, date)
+- "View All Articles" button
+
+---
+
+### **Blog System Requirements**
+
+#### **Blog Listing Page**
+- Full grid of all articles (no limit)
+- **Filters**:
+  - Category filter (All, Case Study, Article, Blog)
+  - Dropdown or pill buttons
+- **Sorting options**:
+  - Latest First (default)
+  - Oldest First
+  - Most Read (if analytics available)
+- Same card design as homepage
+- "Back to Home" button
+- Separate navigation
