@@ -112,7 +112,7 @@ export default function Work() {
                       data-testid={`view-case-study-${study.id}`}
                     >
                       View Case Study
-                      <ArrowRight className="ml-2" size={18} strokeWidth={1.5} />
+                      <ArrowRight className="ml-2" size={18} strokeWidth={1} />
                     </motion.button>
                   </div>
                 </motion.div>
@@ -128,7 +128,7 @@ export default function Work() {
             whileTap={{ scale: 0.9 }}
             data-testid="carousel-prev"
           >
-            <ChevronLeft size={20} strokeWidth={1.5} />
+            <ChevronLeft size={20} strokeWidth={1} />
           </motion.button>
           <motion.button
             className="absolute right-4 top-1/2 transform -translate-y-1/2 btn-gradient p-3 rounded-full z-10"
@@ -137,7 +137,7 @@ export default function Work() {
             whileTap={{ scale: 0.9 }}
             data-testid="carousel-next"
           >
-            <ChevronRight size={20} strokeWidth={1.5} />
+            <ChevronRight size={20} strokeWidth={1} />
           </motion.button>
 
           {/* Carousel Dots */}

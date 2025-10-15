@@ -88,7 +88,7 @@ export default function Testimonials() {
                 transition={{ duration: 0.5 }}
                 data-testid={testimonials[activeIndex].testId}
               >
-                <Quote size={48} className="mx-auto mb-6 text-blue-600" strokeWidth={1.5} />
+                <Quote size={48} className="mx-auto mb-6 text-blue-600" strokeWidth={1} />
                 
                 <div className="flex justify-center mb-6">
                   {[...Array(5)].map((_, i) => (
@@ -97,7 +97,7 @@ export default function Testimonials() {
                       size={24}
                       fill="#597cff"
                       className="text-blue-600"
-                      strokeWidth={1.5}
+                      strokeWidth={1}
                     />
                   ))}
                 </div>
@@ -131,14 +131,14 @@ export default function Testimonials() {
             className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 btn-gradient p-3 rounded-full"
             data-testid="testimonial-prev"
           >
-            <ChevronLeft size={24} strokeWidth={1.5} />
+            <ChevronLeft size={24} strokeWidth={1} />
           </button>
           <button
             onClick={nextTestimonial}
             className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 btn-gradient p-3 rounded-full"
             data-testid="testimonial-next"
           >
-            <ChevronRight size={24} strokeWidth={1.5} />
+            <ChevronRight size={24} strokeWidth={1} />
           </button>
 
           {/* Dot Indicators */}

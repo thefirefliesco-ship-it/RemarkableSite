@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Target, Theater, Users2 } from "lucide-react";
+import { Target, Sparkles, Users2 } from "lucide-react";
 
 export default function About() {
   const ref = useRef(null);
@@ -37,7 +37,7 @@ export default function About() {
       testId: "card-experience"
     },
     {
-      icon: Theater,
+      icon: Sparkles,
       title: "Entertainment",
       description: "Delivering captivating entertainment and public events that engage audiences",
       number: "02",
@@ -176,7 +176,7 @@ export default function About() {
                       <pillar.icon 
                         size={48} 
                         className="text-blue-600" 
-                        strokeWidth={1.5} 
+                        strokeWidth={1} 
                       />
                     </div>
                   </motion.div>

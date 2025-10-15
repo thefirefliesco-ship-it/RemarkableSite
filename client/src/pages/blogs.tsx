@@ -49,7 +49,7 @@ export default function BlogsPage() {
           >
             <div className="max-w-2xl mx-auto mb-8">
               <div className="relative">
-                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} strokeWidth={1.5} />
+                <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" size={20} strokeWidth={1} />
                 <Input
                   type="text"
                   placeholder="Search blogs..."
@@ -124,11 +124,11 @@ export default function BlogsPage() {
                 <div className="p-6">
                   <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
                     <div className="flex items-center gap-1">
-                      <Calendar size={16} strokeWidth={1.5} />
+                      <Calendar size={16} strokeWidth={1} />
                       <span>{new Date(blog.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <Clock size={16} strokeWidth={1.5} />
+                      <Clock size={16} strokeWidth={1} />
                       <span>{blog.readTime}</span>
                     </div>
                   </div>
@@ -141,7 +141,7 @@ export default function BlogsPage() {
                     whileHover={{ x: 5 }}
                   >
                     Read More
-                    <ArrowRight className="ml-2" size={18} strokeWidth={1.5} />
+                    <ArrowRight className="ml-2" size={18} strokeWidth={1} />
                   </motion.button>
                 </div>
               </motion.div>

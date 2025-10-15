@@ -27,7 +27,7 @@ export default function Hero() {
               whileHover={{ scale: 1.05 }}
               data-testid="hero-badge"
             >
-              <Sparkles size={20} className="text-blue-600" strokeWidth={1.5} />
+              <Sparkles size={20} className="text-blue-600" strokeWidth={1} />
               <span className="text-black font-semibold">Creating Remarkable Experiences</span>
             </motion.div>
           </motion.div>
@@ -44,31 +44,15 @@ export default function Hero() {
             Into Experiences
           </motion.h1>
 
-          <motion.div
-            className="relative inline-block mb-10"
+          <motion.p
+            className="text-xl md:text-2xl text-black font-medium max-w-3xl mx-auto leading-relaxed mb-10"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.6 }}
+            data-testid="hero-description"
           >
-            <p className="text-xl md:text-2xl text-black font-medium max-w-3xl mx-auto leading-relaxed" data-testid="hero-description">
-              From MICE to brand activations and entertainment spectacles, we craft immersive experiences that captivate, engage, and inspire audiences worldwide.
-            </p>
-            <motion.div
-              className="absolute -bottom-3 left-1/2 transform -translate-x-1/2 h-1 rounded-full"
-              style={{
-                width: '60%',
-                background: 'linear-gradient(90deg, transparent, #597cff, #4700c2, transparent)',
-              }}
-              animate={{
-                scaleX: [0.8, 1, 0.8],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-            />
-          </motion.div>
+            From MICE to brand activations and entertainment spectacles, we craft immersive experiences that captivate, engage, and inspire audiences worldwide.
+          </motion.p>
 
           <motion.div
             className="flex flex-wrap gap-6 justify-center"
@@ -94,26 +78,6 @@ export default function Hero() {
             >
               View Our Work
             </motion.button>
-          </motion.div>
-
-          {/* Scroll indicator */}
-          <motion.div
-            className="absolute bottom-12 left-1/2 transform -translate-x-1/2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5 }}
-          >
-            <motion.div
-              className="w-6 h-10 border-2 border-blue-600 rounded-full p-1"
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
-              <motion.div
-                className="w-1.5 h-1.5 bg-blue-600 rounded-full mx-auto"
-                animate={{ y: [0, 20, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              />
-            </motion.div>
           </motion.div>
         </div>
       </div>

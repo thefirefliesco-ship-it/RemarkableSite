@@ -92,11 +92,11 @@ export default function BlogsAndCaseStudies() {
               <div className="p-6">
                 <div className="flex items-center gap-4 text-sm text-gray-600 mb-3">
                   <div className="flex items-center gap-1">
-                    <Calendar size={16} strokeWidth={1.5} />
+                    <Calendar size={16} strokeWidth={1} />
                     <span>{new Date(blog.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <Clock size={16} strokeWidth={1.5} />
+                    <Clock size={16} strokeWidth={1} />
                     <span>{blog.readTime}</span>
                   </div>
                 </div>
@@ -109,7 +109,7 @@ export default function BlogsAndCaseStudies() {
                   whileHover={{ x: 5 }}
                 >
                   Read More
-                  <ArrowRight className="ml-2" size={18} strokeWidth={1.5} />
+                  <ArrowRight className="ml-2" size={18} strokeWidth={1} />
                 </motion.button>
               </div>
             </motion.div>
@@ -129,7 +129,7 @@ export default function BlogsAndCaseStudies() {
             data-testid="button-explore-blogs"
           >
             Explore All Blogs
-            <ArrowRight size={20} strokeWidth={1.5} />
+            <ArrowRight size={20} strokeWidth={1} />
           </button>
         </motion.div>
       </div>

@@ -130,7 +130,7 @@ export default function Services() {
                   whileHover={{ rotate: 360 }}
                   transition={{ duration: 0.6 }}
                 >
-                  <service.icon size={64} className={`mx-auto ${service.color}`} strokeWidth={1.5} />
+                  <service.icon size={64} className={`mx-auto ${service.color}`} strokeWidth={1} />
                 </motion.div>
                 <h3 className="text-2xl font-bold mb-4 text-gradient">{service.title}</h3>
                 <p className="text-black leading-relaxed font-medium mb-6">{service.description}</p>
@@ -167,11 +167,11 @@ export default function Services() {
               onClick={() => setSelectedService(null)}
               data-testid="modal-close"
             >
-              <X size={24} className="text-black" strokeWidth={1.5} />
+              <X size={24} className="text-black" strokeWidth={1} />
             </button>
 
             <div className="text-center mb-8">
-              <selectedService.icon size={80} className={`mx-auto mb-6 ${selectedService.color}`} strokeWidth={1.5} />
+              <selectedService.icon size={80} className={`mx-auto mb-6 ${selectedService.color}`} strokeWidth={1} />
               <h3 className="text-4xl font-bold text-gradient mb-4">{selectedService.title}</h3>
               <p className="text-lg text-black font-medium">{selectedService.description}</p>
             </div>

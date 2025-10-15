@@ -41,7 +41,7 @@ export default function BlogDetailPage() {
             whileHover={{ x: -5 }}
             data-testid="button-back-blogs"
           >
-            <ArrowLeft size={20} strokeWidth={1.5} />
+            <ArrowLeft size={20} strokeWidth={1} />
             Back to Blogs
           </motion.button>
 
@@ -91,15 +91,15 @@ export default function BlogDetailPage() {
             transition={{ delay: 0.4 }}
           >
             <div className="flex items-center gap-2">
-              <User size={20} strokeWidth={1.5} />
+              <User size={20} strokeWidth={1} />
               <span className="font-medium">{blog.author}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Calendar size={20} strokeWidth={1.5} />
+              <Calendar size={20} strokeWidth={1} />
               <span>{new Date(blog.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Clock size={20} strokeWidth={1.5} />
+              <Clock size={20} strokeWidth={1} />
               <span>{blog.readTime}</span>
             </div>
           </motion.div>
@@ -126,7 +126,7 @@ export default function BlogDetailPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <Tag size={20} className="text-gray-600" strokeWidth={1.5} />
+            <Tag size={20} className="text-gray-600" strokeWidth={1} />
             {blog.tags.map((tag) => (
               <span
                 key={tag}
