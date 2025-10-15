@@ -23,9 +23,9 @@ function PillarIcon({ pillar, index, isInView, position }: PillarIconProps) {
   const [isHovered, setIsHovered] = useState(false);
 
   const positionClasses = {
-    'top': 'top-[10%] left-1/2 -translate-x-1/2',
-    'bottom-left': 'bottom-[15%] left-[15%]',
-    'bottom-right': 'bottom-[15%] right-[15%]'
+    'top': 'top-0 left-1/2 -translate-x-1/2',
+    'bottom-left': 'bottom-0 left-[5%]',
+    'bottom-right': 'bottom-0 right-[5%]'
   };
 
   return (
@@ -191,98 +191,80 @@ export default function About() {
 
         {/* Core Pillars - Triangular Infographic */}
         <div className="relative max-w-5xl mx-auto h-[600px] mb-16">
-          {/* Triangle with Rounded Corners */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none">
+          {/* Triangle with Rounded Corners and Animated Blobs */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 600">
             <defs>
               <linearGradient id="triangleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style={{ stopColor: '#597cff', stopOpacity: 0.6 }} />
-                <stop offset="100%" style={{ stopColor: '#4700c2', stopOpacity: 0.6 }} />
+                <stop offset="0%" style={{ stopColor: '#597cff', stopOpacity: 0.8 }} />
+                <stop offset="100%" style={{ stopColor: '#4700c2', stopOpacity: 0.8 }} />
+              </linearGradient>
+              {/* Gradients for blobs */}
+              <linearGradient id="blob0" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style={{ stopColor: pillars[0].color }} />
+                <stop offset="100%" style={{ stopColor: '#4700c2' }} />
+              </linearGradient>
+              <linearGradient id="blob1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style={{ stopColor: pillars[1].color }} />
+                <stop offset="100%" style={{ stopColor: '#4700c2' }} />
+              </linearGradient>
+              <linearGradient id="blob2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style={{ stopColor: pillars[2].color }} />
+                <stop offset="100%" style={{ stopColor: '#4700c2' }} />
               </linearGradient>
             </defs>
-            {/* Triangle Lines - connecting the three points */}
-            <motion.line
-              x1="50%" y1="12%" x2="18%" y2="82%"
-              stroke="url(#triangleGradient)"
-              strokeWidth="4"
-              strokeLinecap="round"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
-              transition={{ duration: 1.2, delay: 0.3 }}
-            />
-            <motion.line
-              x1="50%" y1="12%" x2="82%" y2="82%"
-              stroke="url(#triangleGradient)"
-              strokeWidth="4"
-              strokeLinecap="round"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
-              transition={{ duration: 1.2, delay: 0.5 }}
-            />
-            <motion.line
-              x1="18%" y1="82%" x2="82%" y2="82%"
-              stroke="url(#triangleGradient)"
-              strokeWidth="4"
-              strokeLinecap="round"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
-              transition={{ duration: 1.2, delay: 0.7 }}
-            />
             
-            {/* Rounded Corners */}
-            <motion.circle cx="50%" cy="12%" r="8" fill="url(#triangleGradient)"
-              initial={{ scale: 0 }} animate={isInView ? { scale: 1 } : {}} transition={{ delay: 0.9, duration: 0.3 }} />
-            <motion.circle cx="18%" cy="82%" r="8" fill="url(#triangleGradient)"
-              initial={{ scale: 0 }} animate={isInView ? { scale: 1 } : {}} transition={{ delay: 1.0, duration: 0.3 }} />
-            <motion.circle cx="82%" cy="82%" r="8" fill="url(#triangleGradient)"
-              initial={{ scale: 0 }} animate={isInView ? { scale: 1 } : {}} transition={{ delay: 1.1, duration: 0.3 }} />
-          </svg>
+            {/* Complete Triangle Path with Rounded Corners */}
+            <motion.path
+              d="M 500 120 L 820 490 L 180 490 Z"
+              fill="none"
+              stroke="url(#triangleGradient)"
+              strokeWidth="6"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
+              transition={{ duration: 2, delay: 0.3, ease: "easeInOut" }}
+            />
 
-          {/* Animated Blobs Moving Along Triangle - Clockwise */}
-          {[0, 1, 2].map((index) => {
-            const positions = [
-              // Top corner - clockwise: Top → Bottom-right → Bottom-left → Top
-              [{ x: '50%', y: '12%' }, { x: '82%', y: '82%' }, { x: '18%', y: '82%' }],
-              // Bottom-right corner - clockwise: Bottom-right → Bottom-left → Top → Bottom-right
-              [{ x: '82%', y: '82%' }, { x: '18%', y: '82%' }, { x: '50%', y: '12%' }],
-              // Bottom-left corner - clockwise: Bottom-left → Top → Bottom-right → Bottom-left
-              [{ x: '18%', y: '82%' }, { x: '50%', y: '12%' }, { x: '82%', y: '82%' }],
-            ];
-            
-            return (
-              <motion.div
-                key={index}
-                className="absolute w-6 h-6 rounded-full pointer-events-none"
-                style={{
-                  background: `linear-gradient(135deg, ${pillars[index].color}, #4700c2)`,
-                  boxShadow: `0 0 20px ${pillars[index].color}`,
-                  left: '50%',
-                  top: '12%',
-                  x: '-50%',
-                  y: '-50%',
-                }}
-                animate={isInView ? {
-                  left: [
-                    positions[index][0].x,
-                    positions[index][1].x,
-                    positions[index][2].x,
-                    positions[index][0].x,
-                  ],
-                  top: [
-                    positions[index][0].y,
-                    positions[index][1].y,
-                    positions[index][2].y,
-                    positions[index][0].y,
-                  ],
-                } : {}}
-                transition={{
-                  duration: 9,
-                  repeat: Infinity,
-                  ease: "linear",
-                  delay: index * 3,
-                }}
-              />
-            );
-          })}
+            {/* Animated Blobs Inside SVG - Clockwise Movement */}
+            {[0, 1, 2].map((index) => {
+              // Triangle vertices in SVG coordinates
+              const corners = [
+                { cx: 500, cy: 120 },  // Top
+                { cx: 820, cy: 490 },  // Bottom-right
+                { cx: 180, cy: 490 },  // Bottom-left
+              ];
+              
+              // Each blob starts at different corner, moves clockwise
+              const startIndex = index;
+              const path = [
+                corners[startIndex],
+                corners[(startIndex + 1) % 3],
+                corners[(startIndex + 2) % 3],
+                corners[startIndex],
+              ];
+              
+              return (
+                <motion.circle
+                  key={index}
+                  r="12"
+                  fill={`url(#blob${index})`}
+                  filter={`drop-shadow(0 0 20px ${pillars[index].color})`}
+                  initial={{ cx: path[0].cx, cy: path[0].cy }}
+                  animate={isInView ? {
+                    cx: path.map(p => p.cx),
+                    cy: path.map(p => p.cy),
+                  } : {}}
+                  transition={{
+                    duration: 9,
+                    repeat: Infinity,
+                    ease: "linear",
+                    delay: index * 3,
+                  }}
+                />
+              );
+            })}
+          </svg>
           
           {/* Pillar Icons at Triangle Corners */}
           <PillarIcon pillar={pillars[0]} index={0} isInView={isInView} position="top" />
