@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Target, Sparkles, Users2, LucideIcon } from "lucide-react";
 
 interface Pillar {
@@ -10,96 +10,6 @@ interface Pillar {
   stats: string;
   color: string;
   testId: string;
-}
-
-interface PillarIconProps {
-  pillar: Pillar;
-  index: number;
-  isInView: boolean;
-  position: 'top' | 'bottom-left' | 'bottom-right';
-}
-
-function PillarIcon({ pillar, index, isInView, position }: PillarIconProps) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  const positionClasses = {
-    'top': 'top-0 left-1/2 -translate-x-1/2',
-    'bottom-left': 'bottom-0 left-[5%]',
-    'bottom-right': 'bottom-0 right-[5%]'
-  };
-
-  return (
-    <motion.div
-      className={`absolute ${positionClasses[position]} z-10`}
-      initial={{ opacity: 0, scale: 0 }}
-      animate={isInView ? { opacity: 1, scale: 1 } : {}}
-      transition={{ delay: 0.3 + index * 0.2, duration: 0.6 }}
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      data-testid={pillar.testId}
-    >
-      <div className="relative text-center">
-        {/* Icon Circle */}
-        <motion.div
-          className="relative mx-auto mb-3 w-20 h-20 rounded-full flex items-center justify-center cursor-pointer"
-          style={{
-            background: `linear-gradient(135deg, ${pillar.color}20, ${pillar.color}05)`,
-            border: `2px solid ${pillar.color}`,
-            boxShadow: `0 0 30px ${pillar.color}40`
-          }}
-          whileHover={{ scale: 1.1, rotate: 360 }}
-          transition={{ duration: 0.6 }}
-        >
-          <motion.div
-            className="absolute inset-0 rounded-full"
-            style={{
-              background: `linear-gradient(135deg, ${pillar.color}10, transparent)`,
-              filter: `blur(15px)`,
-            }}
-            animate={{
-              scale: [1, 1.3, 1],
-              opacity: [0.3, 0.6, 0.3],
-            }}
-            transition={{
-              duration: 2 + index * 0.3,
-              delay: index * 0.2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-          <pillar.icon 
-            size={36} 
-            className="text-blue-600 relative z-10" 
-            strokeWidth={1} 
-          />
-        </motion.div>
-
-        {/* Title */}
-        <motion.h3 
-          className="text-xl font-bold text-gradient cursor-pointer"
-          whileHover={{ scale: 1.05 }}
-        >
-          {pillar.title}
-        </motion.h3>
-
-        {/* Description on Hover */}
-        <motion.div
-          className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-64 card-glass p-4 rounded-2xl"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ 
-            opacity: isHovered ? 1 : 0,
-            y: isHovered ? 0 : -10,
-            pointerEvents: isHovered ? 'auto' : 'none'
-          }}
-          transition={{ duration: 0.2 }}
-        >
-          <p className="text-sm text-black leading-relaxed font-medium">
-            {pillar.description}
-          </p>
-        </motion.div>
-      </div>
-    </motion.div>
-  );
 }
 
 export default function About() {
@@ -189,87 +99,63 @@ export default function About() {
           </motion.p>
         </motion.div>
 
-        {/* Core Pillars - Triangular Infographic */}
-        <div className="relative max-w-5xl mx-auto h-[600px] mb-16">
-          {/* Triangle with Rounded Corners and Animated Blobs */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 600">
-            <defs>
-              <linearGradient id="triangleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style={{ stopColor: '#597cff', stopOpacity: 0.8 }} />
-                <stop offset="100%" style={{ stopColor: '#4700c2', stopOpacity: 0.8 }} />
-              </linearGradient>
-              {/* Gradients for blobs */}
-              <linearGradient id="blob0" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style={{ stopColor: pillars[0].color }} />
-                <stop offset="100%" style={{ stopColor: '#4700c2' }} />
-              </linearGradient>
-              <linearGradient id="blob1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style={{ stopColor: pillars[1].color }} />
-                <stop offset="100%" style={{ stopColor: '#4700c2' }} />
-              </linearGradient>
-              <linearGradient id="blob2" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style={{ stopColor: pillars[2].color }} />
-                <stop offset="100%" style={{ stopColor: '#4700c2' }} />
-              </linearGradient>
-            </defs>
-            
-            {/* Complete Triangle Path with Rounded Corners */}
-            <motion.path
-              d="M 500 120 L 820 490 L 180 490 Z"
-              fill="none"
-              stroke="url(#triangleGradient)"
-              strokeWidth="6"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={isInView ? { pathLength: 1, opacity: 1 } : {}}
-              transition={{ duration: 2, delay: 0.3, ease: "easeInOut" }}
-            />
-
-            {/* Animated Blobs Inside SVG - Clockwise Movement */}
-            {[0, 1, 2].map((index) => {
-              // Triangle vertices in SVG coordinates
-              const corners = [
-                { cx: 500, cy: 120 },  // Top
-                { cx: 820, cy: 490 },  // Bottom-right
-                { cx: 180, cy: 490 },  // Bottom-left
-              ];
-              
-              // Each blob starts at different corner, moves clockwise
-              const startIndex = index;
-              const path = [
-                corners[startIndex],
-                corners[(startIndex + 1) % 3],
-                corners[(startIndex + 2) % 3],
-                corners[startIndex],
-              ];
-              
-              return (
-                <motion.circle
-                  key={index}
-                  r="12"
-                  fill={`url(#blob${index})`}
-                  filter={`drop-shadow(0 0 20px ${pillars[index].color})`}
-                  initial={{ cx: path[0].cx, cy: path[0].cy }}
-                  animate={isInView ? {
-                    cx: path.map(p => p.cx),
-                    cy: path.map(p => p.cy),
-                  } : {}}
+        {/* Core Pillars - Clean Horizontal Layout */}
+        <div className="grid md:grid-cols-3 gap-12 max-w-5xl mx-auto mb-16">
+          {pillars.map((pillar, index) => (
+            <motion.div
+              key={pillar.title}
+              className="text-center"
+              initial={{ opacity: 0, y: 30 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.3 + index * 0.2, duration: 0.6 }}
+              data-testid={pillar.testId}
+            >
+              {/* Icon Circle */}
+              <motion.div
+                className="relative mx-auto mb-4 w-24 h-24 rounded-full flex items-center justify-center"
+                style={{
+                  background: `linear-gradient(135deg, ${pillar.color}20, ${pillar.color}05)`,
+                  border: `2px solid ${pillar.color}`,
+                  boxShadow: `0 0 30px ${pillar.color}40`
+                }}
+                whileHover={{ scale: 1.1, rotate: 360 }}
+                transition={{ duration: 0.6 }}
+              >
+                <motion.div
+                  className="absolute inset-0 rounded-full"
+                  style={{
+                    background: `linear-gradient(135deg, ${pillar.color}10, transparent)`,
+                    filter: `blur(15px)`,
+                  }}
+                  animate={{
+                    scale: [1, 1.3, 1],
+                    opacity: [0.3, 0.6, 0.3],
+                  }}
                   transition={{
-                    duration: 9,
+                    duration: 2 + index * 0.3,
+                    delay: index * 0.2,
                     repeat: Infinity,
-                    ease: "linear",
-                    delay: index * 3,
+                    ease: "easeInOut",
                   }}
                 />
-              );
-            })}
-          </svg>
-          
-          {/* Pillar Icons at Triangle Corners */}
-          <PillarIcon pillar={pillars[0]} index={0} isInView={isInView} position="top" />
-          <PillarIcon pillar={pillars[1]} index={1} isInView={isInView} position="bottom-left" />
-          <PillarIcon pillar={pillars[2]} index={2} isInView={isInView} position="bottom-right" />
+                <pillar.icon 
+                  size={42} 
+                  className="text-blue-600 relative z-10" 
+                  strokeWidth={1} 
+                />
+              </motion.div>
+
+              {/* Title */}
+              <h3 className="text-2xl font-bold text-gradient mb-3">
+                {pillar.title}
+              </h3>
+
+              {/* Description */}
+              <p className="text-sm text-black/70 leading-relaxed font-medium px-4">
+                {pillar.description}
+              </p>
+            </motion.div>
+          ))}
         </div>
 
         {/* Stats Section */}
