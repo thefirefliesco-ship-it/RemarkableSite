@@ -2,7 +2,15 @@
 
 This is a modern full-stack web application for "Remarkable Entertainments," an event management company specializing in MICE (Meetings, Incentives, Conferences & Exhibitions), corporate events, and product launches. The application features a premium light-themed portfolio website with blue gradient styling (#597cff to #4700c2), glass-morphism design, animated background effects, interactive animations, blog system, case studies, testimonials, and a contact form system.
 
-# Recent Changes (October 15, 2025)
+# Recent Changes (October 17, 2025)
+
+## Background Pattern Update
+- Replaced grid pattern with flowing topographic/contour lines pattern in About section
+- Organic curved lines create premium, map-like aesthetic
+- Gradient stroke (#597cff → #4700c2) maintains brand consistency
+- Subtle opacity (0.07) ensures non-intrusive background presence
+
+# Previous Changes (October 15, 2025)
 
 ## Design Enhancements
 - **Seamless Theme**: Unified look and feel across entire site - hero section now matches all other sections with consistent background
