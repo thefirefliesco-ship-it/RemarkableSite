@@ -64,14 +64,31 @@ export default function About() {
 
   return (
     <section id="about" className="py-32 relative overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 opacity-5">
-        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <div className="absolute inset-0 opacity-[0.07]">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#597cff" strokeWidth="1"/>
-            </pattern>
+            <linearGradient id="topoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style={{ stopColor: '#597cff' }} />
+              <stop offset="100%" style={{ stopColor: '#4700c2' }} />
+            </linearGradient>
           </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
+          
+          {/* Topographic contour lines */}
+          <path d="M-50,100 Q200,80 400,100 T800,100 T1200,100 T1600,100" fill="none" stroke="url(#topoGradient)" strokeWidth="1.5"/>
+          <path d="M-50,180 Q200,160 400,180 T800,180 T1200,180 T1600,180" fill="none" stroke="url(#topoGradient)" strokeWidth="1.5"/>
+          <path d="M-50,260 Q200,240 400,260 T800,260 T1200,260 T1600,260" fill="none" stroke="url(#topoGradient)" strokeWidth="1.5"/>
+          <path d="M-50,340 Q200,320 400,340 T800,340 T1200,340 T1600,340" fill="none" stroke="url(#topoGradient)" strokeWidth="1.5"/>
+          <path d="M-50,420 Q200,400 400,420 T800,420 T1200,420 T1600,420" fill="none" stroke="url(#topoGradient)" strokeWidth="1.5"/>
+          <path d="M-50,500 Q200,480 400,500 T800,500 T1200,500 T1600,500" fill="none" stroke="url(#topoGradient)" strokeWidth="1.5"/>
+          <path d="M-50,580 Q200,560 400,580 T800,580 T1200,580 T1600,580" fill="none" stroke="url(#topoGradient)" strokeWidth="1.5"/>
+          
+          {/* Organic flowing lines with more variation */}
+          <path d="M-50,150 Q150,120 350,145 T700,150 T1050,145 T1400,150" fill="none" stroke="url(#topoGradient)" strokeWidth="1"/>
+          <path d="M-50,220 Q180,195 380,215 T760,220 T1140,215 T1520,220" fill="none" stroke="url(#topoGradient)" strokeWidth="1"/>
+          <path d="M-50,290 Q170,270 370,285 T740,290 T1110,285 T1480,290" fill="none" stroke="url(#topoGradient)" strokeWidth="1"/>
+          <path d="M-50,370 Q190,345 390,365 T780,370 T1170,365 T1560,370" fill="none" stroke="url(#topoGradient)" strokeWidth="1"/>
+          <path d="M-50,450 Q160,430 360,445 T720,450 T1080,445 T1440,450" fill="none" stroke="url(#topoGradient)" strokeWidth="1"/>
+          <path d="M-50,530 Q175,510 375,525 T750,530 T1125,525 T1500,530" fill="none" stroke="url(#topoGradient)" strokeWidth="1"/>
         </svg>
       </div>
 
