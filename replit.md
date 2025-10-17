@@ -4,8 +4,13 @@ This is a modern full-stack web application for "Remarkable Entertainments," an 
 
 # Recent Changes (October 17, 2025)
 
-## Background Pattern Update
-- Replaced grid pattern with flowing topographic/contour lines pattern in About section
+## Background Simplification
+- Removed blinking stars/dots from global background effects
+- Removed animated network lines for cleaner, plain aesthetic
+- Retained subtle cursor-following shadow gradient for minimal interactivity
+
+## Background Pattern Update (About Section)
+- Replaced grid pattern with flowing topographic/contour lines pattern
 - Organic curved lines create premium, map-like aesthetic
 - Gradient stroke (#597cff → #4700c2) maintains brand consistency
 - Subtle opacity (0.07) ensures non-intrusive background presence
